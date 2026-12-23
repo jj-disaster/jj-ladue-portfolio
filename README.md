@@ -49,8 +49,8 @@ On a custom domain or a `<user>.github.io` repo, build without `PAGES_BASE_PATH`
 |---|---|
 | `/` | Work — a centred `JJ / LADUE` hero (full first screen on phones, where the name sits mid-screen) over a Sodeoka-style column index: 4 equal top-aligned columns at 770px and up, flattening to one full-width column below 770px (Sodeoka's exact breakpoint). On desktop, Guest Book and Void anchor the portrait side while Mist Migration, J-Word, fountain-to-be/rain and e=g=g=s=c=r=e=e=n=s flow down the landscape side. On mobile the plates run single-file in alternating portrait/landscape order. Every plate is uncropped, feathered into the particle page, grows ~2% on hover, and carries an always-visible caption below (title left, year right). Machine Lab Show closes the page as a full-width panorama. Backdrop: `work.jpg` (postershit.10). |
 | `/work/[slug]` | One work, full plates on paper, with a "next work" link (following the `works` list order). Void shows both images. |
-| `/about` | `»` epigraph → Bio & Head Shot plates → Experience logo wall (CalArts centre, four venues flanking, J-WORD band). Backdrop: `about.jpg` (postershit.7). |
-| `/contact` | One framed plate: Email, Instagram, Resume as oversized links. Backdrop: `contact.jpg` (postershit.8). |
+| `/about` | `»` epigraph → open Bio & Head Shot halves (no frames) → open Experience logo field (CalArts centre, four venues flanking, J-WORD band, spacing only). Backdrop: `about.jpg` (postershit.7). |
+| `/contact` | Open, unboxed list with horizontal row rules: Email, Instagram, Resume as oversized links. Backdrop: `contact.jpg` (postershit.8). |
 | anything else | Minimal 404. |
 
 ## Structure

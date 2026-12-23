@@ -58,7 +58,7 @@ rounds. Operational instructions (run / build / deploy) live in `README.md`.
 | `--paper` | `#F2F2EE` | gallery paper; page ground |
 | `--ink` | `#141413` | text, rules, name |
 | `--ink-soft` | `#66665F` | meta, captions, nav at rest |
-| `--rule` | `rgba(20,20,19,.16)` | hairlines, plate borders, logo-wall grid |
+| `--rule` | `rgba(20,20,19,.16)` | horizontal hairlines only (footer, pager, contact rows) |
 | `--light` | `#1E46FF` | projection blue — interactive events only |
 
 No gradients except hairlines/gradient masks used for image edge feathering
@@ -86,8 +86,9 @@ Self-hosted via `@fontsource-variable`; no external font requests.
   flattens to **one full-width column** below 770px, modeled on Sodeoka's
   column-first archive; About panels use a 12-column grid. Gutters and page
   margins supply the "paper around" every plate.
-- Surfaces are flat: 1px `--rule` borders for plates and the logo wall, no
-  border-radius on content, no drop shadows.
+- Surfaces are flat and **unboxed**: no borders, frames, cards or boxed grids
+  around content; only horizontal hairlines separate footer/pager/contact rows.
+  No border-radius on content, no drop shadows.
 
 ---
 
@@ -179,12 +180,13 @@ ragged naturally as plates keep their source proportions.
 1. **Epigraph** — `»` (projection blue) + one italic Bodoni line drawn from
    the bio: *"The elegance of a medium is in the forms hidden inside it."*
    Editable via `profile.valueLine`.
-2. **Bio + Head Shot plates** — equal halves of the 12-column grid on desktop
-   (cols 1–6 / 7–12), same height, flush to both page margins. Bio sits in a
-   hairline-bordered paper plate with `text-wrap: pretty`; the head shot fills
-   the right plate edge-to-edge as a landscape crop of the square photo
+2. **Bio + Head Shot** — equal halves of the 12-column grid on desktop
+   (cols 1–6 / 7–12), same height, flush to both page margins. Bio is open text
+   directly on the paper (no border/frame) with `text-wrap: pretty`; the head
+   shot fills the right half as a landscape crop of the square photo
    (`object-position: 50% 42%`), keeping the face centred.
-3. **Experience** — italic Bodoni heading + hairline **typographic logo wall**:
+3. **Experience** — italic Bodoni heading + open **typographic logo field**
+   (no cell borders or fill — spacing and alignment group the marks):
    - Desktop 4-column grid: **CalArts** centred across cols 2–3 (two rows) with
      note "Creative Computing, graduating 2028"; left column `tiat` (top),
      `SPECTRA STUDIO` (bottom); right column `Water & Power` (top),
@@ -195,7 +197,7 @@ ragged naturally as plates keep their source proportions.
 
 **Mobile / tablet (< 900px)**
 - Panels stack as one column capped at **600px** (prevents over-wide bio lines
-  on tablets): bordered bio card → compact **4:3 landscape head shot** (replaces
+  on tablets): open bio text → compact **4:3 landscape head shot** (replaces
   the former oversized 4:5 portrait).
 - Experience logo wall becomes 2 columns, keeping the desktop pairing:
   CalArts full-width row, then `tiat | Water & Power`, then
@@ -207,14 +209,14 @@ ragged naturally as plates keep their source proportions.
 
 ### Contact — `/contact`
 
-- One large hairline-framed plate (`min-height: clamp(420px, 64vh, 780px)`)
-  holding three oversized rows separated by hairlines: **Email**,
+- An open list (`min-height: clamp(420px, 64vh, 780px)`) with no outer frame:
+  three oversized rows separated by horizontal hairlines only — **Email**,
   **Instagram**, **Resume** — each word in large Bodoni, meta right-aligned.
 - Row hover/focus: word shifts right slightly and turns projection blue; meta
   darkens and the arrow nudges up-right.
 - Behaviour: Email → `mailto:`, Instagram → new tab, Resume → PDF in new tab
   (`asset()` prefixed); external links include sr-only "(opens in a new tab)".
-- Mobile (< 640px): meta drops under each word, left-aligned; plate min-height
+- Mobile (< 640px): meta drops under each word, left-aligned; list min-height
   56vh.
 
 **Backdrop:** `contact.jpg` (inverted `postershit.8`).
@@ -308,9 +310,9 @@ kept after the sharper split-flap flip was tried and rejected):
 | Breakpoint | Behaviour |
 |---|---|
 | `≥ 900px` | Work index in 4 equal staggered columns + full-width horizon; Work hero centred; About panels 6/6; logo wall 4-col + band; Contact rows single line word + right meta. |
-| `770–899px` | Work index stays 4-column desktop field; Work hero full first screen; About stacks (panels max-width 600px, bio card, 4:3 head shot); logo wall 2-col with paired columns. |
+| `770–899px` | Work index stays 4-column desktop field; Work hero full first screen; About stacks (panels max-width 600px, open bio text, 4:3 head shot); open logo field 2-col with paired columns. |
 | `≤ 769px` | Work index flattens to one full-width column with captions below (Sodeoka's 770px switch); mobile order alternates portrait/landscape plates; Viewport-based clamp typography scales down. |
-| `≤ 640px` | Contact rows stack word over meta; contact plate min-height 56vh; footer stacks. |
+| `≤ 640px` | Contact rows stack word over meta; contact list min-height 56vh; footer stacks. |
 | Hover capability | Hover effects only where hover exists; touch gets labels + tap states. |
 | Motion preference | `prefers-reduced-motion: reduce` → static backdrop, no plate scale, instant name swap. |
 
@@ -429,6 +431,10 @@ All copy and catalogue data live in `src/lib/content.ts`:
     breakpoint: one full-width mobile column with alternating portrait/landscape
     order, tighter desktop/mobile gaps, and the same 4-column desktop field
     (kept at 4 rather than Sodeoka's 5 to balance JJ's six index works).
+15. **Unboxed pages** — removed all visible container boxes: About bio border
+    and padding, logo-wall cell grid/borders/fill (now an open typographic
+    field with spacing only), and the Contact outer frame. Contact keeps its
+    horizontal row hairlines; footer/pager rules remain. No boxes around content.
 
 ---
 
