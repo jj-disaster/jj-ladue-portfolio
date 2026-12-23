@@ -21,7 +21,7 @@ rounds. Operational instructions (run / build / deploy) live in `README.md`.
    the artist's TouchDesigner work become paper-on-ink backdrops under every
    main page, inverted to black particles on gallery paper.
 5. **Mobile is a first-class view.** On first open on a phone, the artist's
-   name sits centred mid-screen; the Work mosaic, About and Contact are each
+   name sits centred mid-screen; the Work index, About and Contact are each
    arranged for one-handed scanning.
 6. **Motion is felt, not performed.** Short, compositor-friendly, purposeful
    transitions; nothing animates in on page load; `prefers-reduced-motion` is
@@ -82,8 +82,10 @@ Self-hosted via `@fontsource-variable`; no external font requests.
 - `.shell`: max-width 1760px, side padding `clamp(16px, 3.2vw, 52px)`.
 - Grid gutter token `--gap: clamp(10px, 1.4vw, 22px)`; header height
   `--head-h: clamp(58px, 4.6vw, 78px)`.
-- Primary layouts use a **12-column grid** (Work mosaic, About panels); gutters
-  and page margins supply the "paper around" every plate.
+- The Work index uses a **4-column staggered field** (two columns on
+  tablet/mobile) modeled on Sodeoka's column-first archive; About panels use a
+  12-column grid. Gutters and page margins supply the "paper around" every
+  plate.
 - Surfaces are flat: 1px `--rule` borders for plates and the logo wall, no
   border-radius on content, no drop shadows.
 
@@ -121,36 +123,38 @@ Self-hosted via `@fontsource-variable`; no external font requests.
 - Full accessible name `JJ LaDue, also known as jj_disaster` on an
   `aria-pressed` toggle button inside the `<h1>`; tap toggles the pinned state.
 
-**Mosaic — 12 columns, three balanced rows (desktop ≥ 900px)**
-Every plate has similar visual weight: no piece dominates or reduces to a
-thumbnail.
+**Work index — column-first staggered field (after Sodeoka's Practice archive)**
+The layout is an open visual index, not a row-based mosaic: equal-width
+columns start on one line and flow independently from there, so their heights
+ragged naturally as plates keep their source proportions.
 
-| Row | Order (left → right) | Notes |
-|---|---|---|
-| 1 | **Guest Book** (portrait, 3 cols) · **Mist Migration** (wide landscape, 6 cols) · **Void** (portrait, 3 cols) | Mist Migration sits near the top of both the mosaic and the works list. |
-| 2 | **fountain-to-be/rain** · **e=g=g=s=c=r=e=e=n=s** · **J-Word** (4 cols each, near-square triptych) | 3:2 sources cropped into a consistent row height. |
-| 3 | **Machine Lab Show** | Full-width, uncropped `2560/360` panorama as a closing particle horizon. |
-
+- **Desktop (≥ 900px): 4 equal columns**, grouped into two pairs. Column 1 is
+  **Guest Book**, column 2 is **Void**, column 3 is **Mist Migration → J-Word**,
+  and column 4 is **fountain-to-be/rain → e=g=g=s=c=r=e=e=n=s**. All four
+  columns share the same top line and gap; there are no forced row breaks or
+  shared tile heights.
+- **Machine Lab Show** closes the page below the column field as a full-width,
+  uncropped `2560/360` particle horizon.
+- **Captions:** every item has a quiet caption **below** its image — title
+  left, year right — always visible (no hover-only chip). This keeps the
+  index scannable on every device.
+- **Plate treatment:** borderless, uncropped images at their native aspect
+  ratios; each keeps the subtle four-side edge feather (CSS mask, ~6–14px) so
+  it dissolves into the particle paper. No `object-fit` crop.
+- **Hover / focus:** the image grows **2 %** (`scale(1.02)`) inside the paper
+  gutters and the title turns projection blue.
 - **Order in `works`:** Guest Book → Mist Migration → Void →
   fountain-to-be/rain → e=g=g=s=c=r=e=e=n=s → Machine Lab Show → J-Word.
-  This drives the detail-page "next work" chain too.
-- **Plate treatment:** borderless cover-cropped images; each has a subtle
-  edge feather (CSS mask on all four sides, ~6–14px) so the image dissolves
-  into the particle paper behind it instead of ending on a hard rectangle.
-  Crop focus is tuned per work (`object-position`).
-- **Hover / focus:** plate grows **2 %** (`scale(1.02)`), remains within the
-  surrounding paper gutters, and reveals a small paper gallery-label chip
-  (title + year, ink on paper) bottom-left. Captions are always visible on
-  touch devices (`@media (hover: none)`).
+  This still drives the detail-page "next work" chain.
 - **Touch:** no hover scaling; tapping opens the work detail.
 
-**Mobile mosaic (< 900px, DOM reading order)**
-- Mist Migration (full width, 3:2) →
-- Guest Book & J-Word (pair, 4:5) →
-- Void (full width, 4:3) →
-- e=g=g=s=c=r=e=e=n=s (full width, 3:2) →
-- fountain-to-be/rain (full width, 3:2) →
-- Machine Lab Show (full width, 4:1).
+**Tablet / mobile index (< 900px): 2 equal columns**
+- Left column: Guest Book → Void (the two portrait plates).
+- Right column: Mist Migration → J-Word → fountain-to-be/rain →
+  e=g=g=s=c=r=e=e=n=s (the landscape plates).
+- Both columns flow independently from the same top line, so the shorter
+  landscape stack sits beside the taller portrait stack; captions stay below
+  each plate. Machine Lab Show follows full-width below.
 
 ### Work detail — `/work/[slug]/`
 
@@ -242,9 +246,10 @@ kept after the sharper split-flap flip was tried and rejected):
 
 ### 6.2 Plates
 
-- 2 % scale-up on hover/focus (reduced from 4.5 % in review), over 0.55s
-  `var(--ease)`; growth sits inside the paper gutters.
-- Label chip fades/slides up in 0.3–0.5s; always visible on `(hover: none)`.
+- 2 % image scale-up on hover/focus (reduced from 4.5 % in review), over
+  0.55s `var(--ease)`; growth sits inside the paper gutters while the caption
+  below stays still. The title turns projection blue.
+- Captions are always visible beneath each plate — no hover-only information.
 - Edge feather is a static CSS mask on the image; it travels with the plate as
   it scales.
 
@@ -277,15 +282,15 @@ kept after the sharper split-flap flip was tried and rejected):
   `aria-current`; `:focus-visible` shows the underline as well as the outline.
 - Contact rows shift/blue on hover/focus; pager title turns blue.
 - Global reduced-motion block shortens transitions/animations to ~0 and turns
-  off tile scaling and backdrop drift.
+  off plate scaling and backdrop drift.
 - No entrance/scroll-reveal animations on content; the page is fully present on
   load.
 
 ### 6.5 Interaction device handling
 
-- `@media (hover: hover)` wraps hover-only affordances (nav hover, tile hover
-  scale, backdrop drift is gated by pointer type in JS fallback); `@media
-  (hover: none)` reveals tile captions permanently and suppresses sticky hover.
+- `@media (hover: hover)` wraps hover-only affordances (nav hover, work plate
+  scale/title colour, backdrop drift is gated by pointer type in JS fallback);
+  captions are always visible, and touch devices get no sticky hover states.
 - Links/buttons set `-webkit-tap-highlight-color: transparent`.
 
 ---
@@ -294,11 +299,11 @@ kept after the sharper split-flap flip was tried and rejected):
 
 | Breakpoint | Behaviour |
 |---|---|
-| `≥ 900px` | 12-column Work mosaic (3 rows); Work hero centred; About panels 6/6; logo wall 4-col + band; Contact rows single line word + right meta. |
-| `≤ 899px` | Work mosaic reflows to mobile order (row explicit grid placements dropped); Work hero full first screen; About stacks (panels max-width 600px, bio card, 4:3 head shot); logo wall 2-col with paired columns; Viewport-based clamp typography scales down. |
+| `≥ 900px` | Work index in 4 equal staggered columns + full-width horizon; Work hero centred; About panels 6/6; logo wall 4-col + band; Contact rows single line word + right meta. |
+| `≤ 899px` | Work index folds into 2 equal columns (portrait pair left, landscape group right) with captions below; Work hero full first screen; About stacks (panels max-width 600px, bio card, 4:3 head shot); logo wall 2-col with paired columns; Viewport-based clamp typography scales down. |
 | `≤ 640px` | Contact rows stack word over meta; contact plate min-height 56vh; footer stacks. |
 | Hover capability | Hover effects only where hover exists; touch gets labels + tap states. |
-| Motion preference | `prefers-reduced-motion: reduce` → static backdrop, no tile scale, instant name swap. |
+| Motion preference | `prefers-reduced-motion: reduce` → static backdrop, no plate scale, instant name swap. |
 
 Fluid type/spacing (`clamp()`) handles everything between breakpoints; layout
 containers are width-constrained (`.shell` max 1760px, About mobile stack max
@@ -317,13 +322,14 @@ containers are width-constrained (`.shell` max 1760px, About mobile stack max
   "JJ LaDue, also known as jj_disaster"; decorative letter spans are
   `aria-hidden`, so screen readers always hear the full identity (both visible
   and hidden words are hidden from AT; the button label carries it).
-- Mosaic tiles are links with descriptive `aria-label`s ("View {title},
-  {year}"); images are decorative (`alt=""`) since labels carry the title.
+- Work index items are links with descriptive `aria-label`s ("View {title},
+  {year}"); images are decorative (`alt=""`) since the visible caption below
+  carries the title and year.
 - Artwork/hero images have written alt text in `content.ts` (including the
   Mist Migration, Void, J-Word etc. descriptions); the headshot has alt text;
   backdrops and caption chips are `aria-hidden`/empty alt.
-- Touch targets: nav links padded, tiles large; caption chips don't trap
-  pointers (`pointer-events: none`).
+- Touch targets: nav links padded, work plates large; captions sit inside the
+  same link and need no pointer handling.
 - Motion honours reduced-motion (including scroll-driven timelines).
 - Contrast: ink and ink-soft on paper exceed AA for their sizes; projection
   blue is used for large display/word interactive states.
@@ -333,7 +339,7 @@ containers are width-constrained (`.shell` max 1760px, About mobile stack max
 ## 9. Content model & placeholders
 
 All copy and catalogue data live in `src/lib/content.ts`:
-`works` (array, order = mosaic pairing + next-work chain), `profile`
+`works` (array, order = detail-page next-work chain), `profile`
 (`valueLine`, `bio`, `headshot`, `experience`, `contact`).
 
 **Placeholders to replace before launch (flagged in code/README):**
@@ -401,6 +407,12 @@ All copy and catalogue data live in `src/lib/content.ts`:
 12. **Deployment** — public GitHub repo `jj-disaster/jj-ladue-portfolio`,
     GitHub Actions build with `PAGES_BASE_PATH=/jj-ladue-portfolio` and Pages
     deploy at `https://jj-disaster.github.io/jj-ladue-portfolio/`.
+13. **Work index redesign (Sodeoka reference)** — replaced the 12-column, 3-row
+    mosaic with a Sodeoka-style column-first index: top-aligned equal columns
+    flowing independently (4 on desktop, 2 on tablet/mobile), native image
+    aspect ratios with no crop, captions below each plate (title left, year
+    right, always visible), and Machine Lab Show as the closing full-width
+    horizon. Hero name lock-up and particle paper system unchanged.
 
 ---
 
@@ -413,7 +425,7 @@ All copy and catalogue data live in `src/lib/content.ts`:
 | Backdrop component + fallback drift | `src/components/PageBackground.tsx` |
 | Nav active state | `src/components/SiteNav.tsx` |
 | Footer | `src/components/SiteFooter.tsx` |
-| Work mosaic + order | `src/app/page.tsx` |
+| Work column index + order | `src/app/page.tsx` |
 | Work detail (static routes) | `src/app/work/[slug]/page.tsx` |
 | About | `src/app/about/page.tsx` |
 | Contact | `src/app/contact/page.tsx` |

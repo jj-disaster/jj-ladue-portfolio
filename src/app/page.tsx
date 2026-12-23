@@ -18,33 +18,35 @@ const jword = work("j-word");
 const mist = work("mist-migration");
 const mir = work("machine-lab-show");
 
-function Tile({
+function WorkItem({
   work,
-  className,
   priority = false,
+  className = "",
 }: {
   work: Work;
-  className: string;
   priority?: boolean;
+  className?: string;
 }) {
   return (
     <Link
       href={`/work/${work.slug}/`}
-      className={`tile ${className}`}
+      className={`work-item ${className}`}
       aria-label={`View ${work.title}, ${work.year}`}
     >
-      <img
-        src={asset(work.images[0].src)}
-        width={work.images[0].width}
-        height={work.images[0].height}
-        alt=""
-        decoding="async"
-        loading={priority ? "eager" : "lazy"}
-        fetchPriority={priority ? "high" : undefined}
-      />
-      <span className="tile__cap" aria-hidden="true">
-        <span>{work.title}</span>
-        <span className="tile__year">{work.year}</span>
+      <span className="work-item__frame">
+        <img
+          src={asset(work.images[0].src)}
+          width={work.images[0].width}
+          height={work.images[0].height}
+          alt=""
+          decoding="async"
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : undefined}
+        />
+      </span>
+      <span className="work-item__meta" aria-hidden="true">
+        <span className="work-item__title">{work.title}</span>
+        <span className="work-item__year">{work.year}</span>
       </span>
     </Link>
   );
@@ -61,16 +63,34 @@ export default function WorkPage() {
           </div>
         </section>
 
-        <div className="mosaic">
-          {/* Order here is the mobile reading order (Mist Migration leads);
-              desktop places each tile on the 12-column grid explicitly. */}
-          <Tile work={mist} className="tile--mist" priority />
-          <Tile work={guestbook} className="tile--guestbook" priority />
-          <Tile work={jword} className="tile--jword" />
-          <Tile work={voidWork} className="tile--void" priority />
-          <Tile work={screens} className="tile--screens" />
-          <Tile work={fountain} className="tile--fountain" />
-          <Tile work={mir} className="tile--mir" />
+        {/* Column-first index, after the Sodeoka "Practice" archive: the
+            columns start on one line and flow independently from there, and
+            every plate keeps its source proportions instead of being cropped
+            into a shared row height. */}
+        <div className="work-index">
+          <div className="work-col">
+            <div className="work-stack work-stack--guestbook">
+              <WorkItem work={guestbook} priority />
+            </div>
+            <div className="work-stack work-stack--void">
+              <WorkItem work={voidWork} />
+            </div>
+          </div>
+
+          <div className="work-col">
+            <div className="work-stack work-stack--mist">
+              <WorkItem work={mist} priority />
+              <WorkItem work={jword} />
+            </div>
+            <div className="work-stack work-stack--screens">
+              <WorkItem work={fountain} />
+              <WorkItem work={screens} />
+            </div>
+          </div>
+        </div>
+
+        <div className="work-horizon">
+          <WorkItem work={mir} className="work-item--horizon" />
         </div>
       </div>
     </>

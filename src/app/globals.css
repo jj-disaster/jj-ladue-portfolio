@@ -262,7 +262,7 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   Work page — mosaic
+   Work page — column index
    -------------------------------------------------------------------------- */
 
 .work-page {
@@ -355,14 +355,106 @@ button {
   display: inline-flex;
 }
 
-.tile img {
+/* Work index — a column-first, Sodeoka-style archive field. Four equal
+   columns on desktop start on one line and flow independently from there;
+   plates keep their native proportions (no crop, no forced shared row height)
+   and carry a quiet caption below the image so the index reads without
+   hovering. Two pairs of columns fold into two columns on tablet/mobile. */
+.work-index {
+  --index-gap: clamp(20px, 2.2vw, 40px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--index-gap);
+  align-items: start;
+}
+
+.work-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--index-gap);
+  align-items: start;
+  min-width: 0;
+}
+
+.work-stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(26px, 2.8vw, 46px);
+  min-width: 0;
+}
+
+.work-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(7px, 0.65vw, 11px);
+  min-width: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .work-item:hover {
+    z-index: 2;
+  }
+
+  .work-item:hover .work-item__title {
+    color: var(--light);
+  }
+
+  .work-item:hover .work-item__frame img {
+    transform: scale(1.02);
+  }
+}
+
+.work-item:focus-visible {
+  z-index: 2;
+}
+
+.work-item:focus-visible .work-item__title {
+  color: var(--light);
+}
+
+.work-item:focus-visible .work-item__frame img {
+  transform: scale(1.02);
+}
+
+.work-item__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.work-item__title {
+  font-size: clamp(12.5px, 0.92vw, 14.5px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  transition: color 0.25s ease;
+}
+
+.work-item__year {
+  flex: none;
+  font-size: clamp(11.5px, 0.82vw, 13px);
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
+}
+
+.work-item__frame {
+  display: block;
+}
+
+.work-item__frame img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  /* Feather each plate's edges into the page: the four sides fade to
-     transparent so the image dissolves into the particle paper behind it.
-     The mask lives on the image, so it grows with the tile on hover and the
-     label chip stays crisp. */
+  height: auto;
+  transform-origin: 50% 50%;
+  transition: transform 0.55s var(--ease);
+  /* Feather each plate's edges into the page so the image dissolves into the
+     particle paper behind it. The mask lives on the image, so it travels with
+     the plate as it grows on hover while the label above stays crisp. */
   --fade-x: clamp(6px, 0.72vw, 13px);
   --fade-y: clamp(6px, 0.78vw, 14px);
   -webkit-mask-image:
@@ -379,158 +471,9 @@ button {
   mask-composite: intersect;
 }
 
-/* Gallery-label caption: a small paper chip, revealed on hover/focus so the
-   mosaic stays pure; always shown on touch devices. */
-.tile__cap {
-  position: absolute;
-  left: clamp(8px, 0.9vw, 14px);
-  bottom: clamp(8px, 0.9vw, 14px);
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.7em;
-  max-width: calc(100% - 2 * clamp(8px, 0.9vw, 14px));
-  padding: 0.42em 0.62em 0.46em;
-  background: var(--paper);
-  color: var(--ink);
-  font-size: clamp(11px, 0.82vw, 13px);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: 0.005em;
-  white-space: nowrap;
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.3s ease, transform 0.5s var(--ease);
-  pointer-events: none;
-}
-
-.tile__year {
-  flex: none;
-  color: var(--ink-soft);
-}
-
-.tile:hover .tile__cap,
-.tile:focus-visible .tile__cap {
-  opacity: 1;
-  transform: none;
-}
-
-@media (hover: none) {
-  .tile__cap {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Each plate is a link; it scales up a touch toward the paper around it
-   on hover / keyboard focus. The background is left transparent so the
-   image's feathered edges show the page's particle paper through. */
-.tile {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  background: transparent;
-  isolation: isolate;
-  transform-origin: 50% 50%;
-  transition: transform 0.55s var(--ease);
-}
-
-@media (hover: hover) {
-  .tile:hover {
-    transform: scale(1.02);
-    z-index: 2;
-  }
-}
-
-.tile:focus-visible {
-  transform: scale(1.02);
-  z-index: 2;
-}
-
-/* Gallery grid — three rows on a 12-column page. Every tile carries a
-   similar visual weight, and the generous gutters are the breathing room
-   each plate grows into. */
-.mosaic {
-  --h1: clamp(250px, 26.5vw, 430px);
-  --h2: clamp(230px, 24vw, 390px);
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(22px, 2.6vw, 44px);
-  row-gap: clamp(26px, 3.2vw, 52px);
-  align-items: start;
-}
-
-/* Row 1 — portrait, wide landscape, portrait */
-.tile--guestbook {
-  grid-column: 1 / span 3;
-  grid-row: 1;
-  height: var(--h1);
-}
-
-.tile--mist {
-  grid-column: 4 / span 6;
-  grid-row: 1;
-  height: var(--h1);
-}
-
-.tile--void {
-  grid-column: 10 / span 3;
-  grid-row: 1;
-  height: var(--h1);
-}
-
-/* Row 2 — a triptych of near-square plates */
-.tile--fountain {
-  grid-column: 1 / span 4;
-  grid-row: 2;
-  height: var(--h2);
-}
-
-.tile--screens {
-  grid-column: 5 / span 4;
-  grid-row: 2;
-  height: var(--h2);
-}
-
-.tile--jword {
-  grid-column: 9 / span 4;
-  grid-row: 2;
-  height: var(--h2);
-}
-
-/* Row 3 — the particle panorama as a closing horizon, full width, uncropped */
-.tile--mir {
-  grid-column: 1 / -1;
-  grid-row: 3;
-  aspect-ratio: 2560 / 360;
-}
-
-/* Crop focus for each plate */
-.tile--guestbook img {
-  object-position: 50% 8%;
-}
-
-.tile--fountain img {
-  object-position: 50% 48%;
-}
-
-.tile--void img {
-  object-position: 50% 45%;
-}
-
-.tile--mist img {
-  object-position: 50% 50%;
-}
-
-.tile--screens img {
-  object-position: 50% 54%;
-}
-
-.tile--jword img {
-  object-position: 50% 68%;
-}
-
-.tile--mir img {
-  object-position: 50% 50%;
+/* The closing panorama keeps its full-width horizon below the column field. */
+.work-horizon {
+  margin-top: clamp(52px, 6.4vw, 108px);
 }
 
 /* Name swap — a soft projected dissolve: each letter of LADUE lifts
@@ -1039,42 +982,24 @@ button {
     --lockup-size: clamp(52px, 16.4vw, 112px);
   }
 
-  .mosaic {
-    column-gap: clamp(14px, 2.6vw, 24px);
-    row-gap: clamp(24px, 4vw, 38px);
+  /* Work index — each desktop pair becomes one mobile column, so the two
+     stacks keep flowing independently on small screens. */
+  .work-index {
+    --index-gap: clamp(12px, 3vw, 24px);
   }
 
-  .mosaic .tile {
-    height: auto;
-    grid-row: auto;
+  .work-col {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(24px, 5vw, 40px);
   }
 
-  /* Full-width plates alternate with a pair of portrait plates. */
-  .tile--fountain {
-    grid-column: 1 / -1;
-    aspect-ratio: 3 / 2;
+  .work-stack {
+    gap: clamp(22px, 4.2vw, 34px);
   }
 
-  .tile--guestbook,
-  .tile--jword {
-    grid-column: span 6;
-    aspect-ratio: 4 / 5;
-  }
-
-  .tile--void {
-    grid-column: 1 / -1;
-    aspect-ratio: 4 / 3;
-  }
-
-  .tile--screens,
-  .tile--mist {
-    grid-column: 1 / -1;
-    aspect-ratio: 3 / 2;
-  }
-
-  .tile--mir {
-    grid-column: 1 / -1;
-    aspect-ratio: 4 / 1;
+  .work-horizon {
+    margin-top: clamp(38px, 6vw, 60px);
   }
 
   /* About — one clean column: epigraph, bio card, compact landscape head
@@ -1193,8 +1118,8 @@ button {
     transform: translate3d(-50%, -50%, 0) !important;
   }
 
-  .tile:hover,
-  .tile:focus-visible {
+  .work-item:hover .work-item__frame img,
+  .work-item:focus-visible .work-item__frame img {
     transform: none;
   }
 }

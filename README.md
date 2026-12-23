@@ -47,7 +47,7 @@ On a custom domain or a `<user>.github.io` repo, build without `PAGES_BASE_PATH`
 
 | Route | What's there |
 |---|---|
-| `/` | Work — a centred `JJ / LADUE` hero (full first screen on phones, where the name sits mid-screen) over a 12-column gallery: row 1 leads with Mist Migration between the two portraits (Guest Book, Void); row 2 is a triptych (fountain-to-be/rain, e=g=g=s=c=r=e=e=n=s, J-Word); row 3 is the Machine Lab Show panorama as a full-width horizon. Every plate has paper around it, its edges feather subtly into the particle page, and it grows ~2% on hover; hover/focus reveals its label chip, which is always shown on touch devices. Backdrop: `work.jpg` (postershit.10). |
+| `/` | Work — a centred `JJ / LADUE` hero (full first screen on phones, where the name sits mid-screen) over a Sodeoka-style column index: 4 equal top-aligned columns on desktop and 2 on tablet/mobile, each flowing independently so native-aspect plates make a ragged, staggered field. Guest Book and Void anchor the portrait side; Mist Migration, J-Word, fountain-to-be/rain and e=g=g=s=c=r=e=e=n=s flow down the landscape side. Every plate is uncropped, feathered into the particle page, grows ~2% on hover, and carries an always-visible caption below (title left, year right). Machine Lab Show closes the page as a full-width panorama. Backdrop: `work.jpg` (postershit.10). |
 | `/work/[slug]` | One work, full plates on paper, with a "next work" link (following the `works` list order). Void shows both images. |
 | `/about` | `»` epigraph → Bio & Head Shot plates → Experience logo wall (CalArts centre, four venues flanking, J-WORD band). Backdrop: `about.jpg` (postershit.7). |
 | `/contact` | One framed plate: Email, Instagram, Resume as oversized links. Backdrop: `contact.jpg` (postershit.8). |
@@ -58,7 +58,7 @@ On a custom domain or a `<user>.github.io` repo, build without `PAGES_BASE_PATH`
 ```
 src/
   app/
-    page.tsx              Work mosaic
+    page.tsx              Work column index
     work/[slug]/page.tsx  Work detail (statically generated)
     about/page.tsx        About
     contact/page.tsx      Contact
