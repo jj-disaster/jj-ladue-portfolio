@@ -119,7 +119,14 @@ button {
 
 .page-bg {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  /* Large viewport height stays constant as mobile browser chrome collapses,
+     instead of inset:0 resizing with the dynamic toolbar and visibly scaling
+     the oversized particle image mid-scroll. */
+  height: 100vh;
+  height: 100lvh;
   z-index: -1;
   overflow: hidden;
   background: var(--paper);
@@ -142,9 +149,11 @@ button {
 }
 
 /* Zoomed-in particle field: oversized on all sides so it can drift slowly
-   with page scroll. Where scroll-driven animations exist the drift is a
-   compositor-thread animation (silky on phones); older browsers fall back to
-   --bg-shift set from PageBackground. */
+   with page scroll. Its 132% size is relative to the stable large-viewport
+   .page-bg box, so it never changes size while scrolling on mobile. Where
+   scroll-driven animations exist the drift is a compositor-thread animation
+   (silky on phones); older browsers fall back to --bg-shift set from
+   PageBackground. */
 .page-bg img {
   position: absolute;
   left: 50%;

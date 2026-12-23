@@ -83,6 +83,8 @@ scripts/
 
 Page backgrounds are 1080×1350 JPEGs in `public/media/backgrounds/`, rendered
 fixed and zoomed (132%) behind the page (`.page-bg`) so they never scroll away.
+The fixed box uses `100lvh` (large viewport height) so the backdrop keeps the
+same scale while mobile browser toolbars collapse during scroll.
 The slow drift is a CSS scroll-driven animation (`animation-timeline:
 scroll(root block)`) that runs on the compositor thread, so it stays smooth on
 phones; browsers without scroll-driven animations fall back to a rAF-throttled

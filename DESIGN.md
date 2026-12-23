@@ -267,8 +267,10 @@ kept after the sharper split-flap flip was tried and rejected):
   - about ← `postershit.7.jpg`
   - contact ← `postershit.8.jpg`
   - work ← `postershit.10.jpg`
-- **Zoom:** rendered fixed at 132 % of the viewport, centred, so it always
-  bleeds past every edge.
+- **Zoom:** rendered fixed at 132 % of the **large viewport** (`100lvh`, with
+  `100vh` fallback), centred, so it always bleeds past every edge. Using the
+  stable large-viewport height prevents mobile browser chrome collapsing from
+  resizing/scaling the particle field mid-scroll.
 - **Edge fade:** fixed `::after` radial paper gradient dissolves particles into
   paper toward screen borders/corners; centre stays clear.
 - **Scroll drift:** the field moves *in the same direction* as the page, at a
