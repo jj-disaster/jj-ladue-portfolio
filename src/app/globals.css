@@ -1,0 +1,1129 @@
+/* ==========================================================================
+   JJ LaDue — jj_disaster
+   Concept: "Paper & Projection" — gallery-white pages, artwork as borderless
+   ink plates, Didone display type, projection blue used only as an event.
+   ========================================================================== */
+
+:root {
+  --paper: #f2f2ee;
+  --ink: #141413;
+  --ink-soft: #66665f;
+  --rule: rgba(20, 20, 19, 0.16);
+  --light: #1e46ff;
+
+  --font-display: "Bodoni Moda Variable", "Bodoni Moda", "Didot", Georgia, serif;
+  --font-text: "Schibsted Grotesk Variable", "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+
+  --pad: clamp(16px, 3.2vw, 52px);
+  --gap: clamp(10px, 1.4vw, 22px);
+  --head-h: clamp(58px, 4.6vw, 78px);
+  --maxw: 1760px;
+  --ease: cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  /* No background here: the fixed .page-bg (z-index -1) sits under the
+     content but over the root canvas paper. */
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: clamp(15px, 1.08vw, 17px);
+  line-height: 1.55;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+::selection {
+  background: var(--light);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--light);
+  outline-offset: 4px;
+  border-radius: 1px;
+}
+
+.shell {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+/* --------------------------------------------------------------------------
+   Header / navigation
+   -------------------------------------------------------------------------- */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--paper);
+  pointer-events: none;
+}
+
+/* Slight fade at the edges of the viewport so the particle field dissolves
+   into paper at the screen borders. */
+.page-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 68% 68% at 50% 50%,
+    transparent 55%,
+    rgba(242, 242, 238, 0.5) 80%,
+    var(--paper) 100%
+  );
+}
+
+/* Zoomed-in particle field: oversized on all sides so it can drift slowly
+   with page scroll (--bg-shift runs -1…1, set in PageBackground). */
+.page-bg img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 132%;
+  height: 132%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 50%;
+  transform: translate3d(-50%, calc(-50% + var(--bg-shift, 0) * 10%), 0);
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+}
+
+.site-head {
+  position: relative;
+  z-index: 10;
+}
+
+.site-head__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--head-h);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.8vw, 44px);
+}
+
+.site-nav__link {
+  position: relative;
+  padding: 6px 0;
+  font-size: clamp(13px, 0.95vw, 15px);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: var(--ink-soft);
+  transition: color 0.25s ease;
+}
+
+.site-nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s var(--ease);
+}
+
+.site-nav__link:hover {
+  color: var(--ink);
+}
+
+.site-nav__link:hover::after,
+.site-nav__link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.site-nav__link[aria-current="page"] {
+  color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+
+.site-foot {
+  margin-top: clamp(56px, 8vw, 128px);
+}
+
+.site-foot__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-block: clamp(16px, 1.6vw, 24px) clamp(22px, 2.4vw, 34px);
+  border-top: 1px solid var(--rule);
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Work page — mosaic
+   -------------------------------------------------------------------------- */
+
+.work-page {
+  padding-top: 0;
+  padding-bottom: clamp(20px, 3vw, 48px);
+}
+
+/* Centred name plate above the gallery */
+.work-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: clamp(34px, 6.5vh, 78px) clamp(34px, 6.5vh, 82px);
+}
+
+/* The lock-up: both words overlap in one cell so the block never reflows
+   when LADUE dissolves into DISASTER. Centred at rest and on hover. */
+.name-block {
+  --lockup-size: clamp(84px, 11.5vw, 196px);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+  font-size: var(--lockup-size);
+}
+
+.lockup {
+  margin: 0;
+  font-weight: inherit;
+  font-size: 1em;
+  line-height: 0.8;
+}
+
+.lockup__toggle {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-variation-settings: "opsz" 96, "wght" 520;
+  font-size: 1em;
+  line-height: 0.8;
+  letter-spacing: -0.025em;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lockup__line,
+.lockup__jj {
+  display: block;
+  position: relative;
+}
+
+/* The underscore after "JJ" — only on hover / focus / tap. Drawn as a bar so
+   it sits on the Didone baseline cleanly; it wipes in from the left and stays
+   out of flow so the top line never shifts. */
+.lockup__cursor {
+  position: absolute;
+  left: 100%;
+  bottom: 0.045em;
+  width: 0.42em;
+  height: 0.07em;
+  margin-left: 0.035em;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.5s var(--ease) 0.08s;
+  pointer-events: none;
+}
+
+.lockup:hover .lockup__cursor,
+.lockup:focus-within .lockup__cursor,
+.lockup:has(.lockup__toggle[aria-pressed="true"]) .lockup__cursor {
+  transform: scaleX(1);
+}
+
+.lockup__word {
+  position: relative;
+  display: inline-grid;
+  margin-top: 0.075em;
+}
+
+.lockup__w {
+  grid-area: 1 / 1;
+  justify-self: center;
+  display: inline-flex;
+}
+
+.tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Feather each plate's edges into the page: the four sides fade to
+     transparent so the image dissolves into the particle paper behind it.
+     The mask lives on the image, so it grows with the tile on hover and the
+     label chip stays crisp. */
+  --fade-x: clamp(6px, 0.72vw, 13px);
+  --fade-y: clamp(6px, 0.78vw, 14px);
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, #000 var(--fade-x)),
+    linear-gradient(to left, transparent 0, #000 var(--fade-x)),
+    linear-gradient(to bottom, transparent 0, #000 var(--fade-y)),
+    linear-gradient(to top, transparent 0, #000 var(--fade-y));
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 var(--fade-x)),
+    linear-gradient(to left, transparent 0, #000 var(--fade-x)),
+    linear-gradient(to bottom, transparent 0, #000 var(--fade-y)),
+    linear-gradient(to top, transparent 0, #000 var(--fade-y));
+  mask-composite: intersect;
+}
+
+/* Gallery-label caption: a small paper chip, revealed on hover/focus so the
+   mosaic stays pure; always shown on touch devices. */
+.tile__cap {
+  position: absolute;
+  left: clamp(8px, 0.9vw, 14px);
+  bottom: clamp(8px, 0.9vw, 14px);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.7em;
+  max-width: calc(100% - 2 * clamp(8px, 0.9vw, 14px));
+  padding: 0.42em 0.62em 0.46em;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: clamp(11px, 0.82vw, 13px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.3s ease, transform 0.5s var(--ease);
+  pointer-events: none;
+}
+
+.tile__year {
+  flex: none;
+  color: var(--ink-soft);
+}
+
+.tile:hover .tile__cap,
+.tile:focus-visible .tile__cap {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  .tile__cap {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Each plate is a link; it scales up a touch toward the paper around it
+   on hover / keyboard focus. The background is left transparent so the
+   image's feathered edges show the page's particle paper through. */
+.tile {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: transparent;
+  isolation: isolate;
+  transform-origin: 50% 50%;
+  transition: transform 0.55s var(--ease);
+}
+
+@media (hover: hover) {
+  .tile:hover {
+    transform: scale(1.02);
+    z-index: 2;
+  }
+}
+
+.tile:focus-visible {
+  transform: scale(1.02);
+  z-index: 2;
+}
+
+/* Gallery grid — three rows on a 12-column page. Every tile carries a
+   similar visual weight, and the generous gutters are the breathing room
+   each plate grows into. */
+.mosaic {
+  --h1: clamp(250px, 26.5vw, 430px);
+  --h2: clamp(230px, 24vw, 390px);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(22px, 2.6vw, 44px);
+  row-gap: clamp(26px, 3.2vw, 52px);
+  align-items: start;
+}
+
+/* Row 1 — portrait, wide landscape, portrait */
+.tile--guestbook {
+  grid-column: 1 / span 3;
+  grid-row: 1;
+  height: var(--h1);
+}
+
+.tile--mist {
+  grid-column: 4 / span 6;
+  grid-row: 1;
+  height: var(--h1);
+}
+
+.tile--void {
+  grid-column: 10 / span 3;
+  grid-row: 1;
+  height: var(--h1);
+}
+
+/* Row 2 — a triptych of near-square plates */
+.tile--fountain {
+  grid-column: 1 / span 4;
+  grid-row: 2;
+  height: var(--h2);
+}
+
+.tile--screens {
+  grid-column: 5 / span 4;
+  grid-row: 2;
+  height: var(--h2);
+}
+
+.tile--jword {
+  grid-column: 9 / span 4;
+  grid-row: 2;
+  height: var(--h2);
+}
+
+/* Row 3 — the particle panorama as a closing horizon, full width, uncropped */
+.tile--mir {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  aspect-ratio: 2560 / 360;
+}
+
+/* Crop focus for each plate */
+.tile--guestbook img {
+  object-position: 50% 8%;
+}
+
+.tile--fountain img {
+  object-position: 50% 48%;
+}
+
+.tile--void img {
+  object-position: 50% 45%;
+}
+
+.tile--mist img {
+  object-position: 50% 50%;
+}
+
+.tile--screens img {
+  object-position: 50% 54%;
+}
+
+.tile--jword img {
+  object-position: 50% 68%;
+}
+
+.tile--mir img {
+  object-position: 50% 50%;
+}
+
+/* Name swap — a soft projected dissolve rather than a roll: each letter of
+   LADUE lifts slightly, blurs and fades; each letter of DISASTER resolves out
+   of a blur from just below, left to right. Only transform, opacity and blur
+   animate, so the block never moves or reflows. */
+.lockup__ch {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+  transition:
+    transform 0.6s var(--ease),
+    opacity 0.42s ease,
+    filter 0.6s var(--ease);
+}
+
+/* Resting: LADUE present, DISASTER waiting just below out of focus. */
+.lockup__w--old .lockup__ch {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+  transition-delay: calc(130ms + var(--i) * 26ms);
+}
+
+.lockup__w--new .lockup__ch {
+  color: var(--light);
+  opacity: 0;
+  transform: translateY(0.14em);
+  filter: blur(0.06em);
+  transition-delay: calc(var(--i) * 14ms);
+}
+
+/* Active state: hover, keyboard focus, or tap-pinned. */
+.lockup:hover .lockup__w--old .lockup__ch,
+.lockup:focus-within .lockup__w--old .lockup__ch,
+.lockup:has(.lockup__toggle[aria-pressed="true"]) .lockup__w--old .lockup__ch {
+  opacity: 0;
+  transform: translateY(-0.14em);
+  filter: blur(0.06em);
+  transition-duration: 0.42s, 0.34s, 0.42s;
+  transition-delay: calc(var(--i) * 20ms);
+}
+
+.lockup:hover .lockup__w--new .lockup__ch,
+.lockup:focus-within .lockup__w--new .lockup__ch,
+.lockup:has(.lockup__toggle[aria-pressed="true"]) .lockup__w--new .lockup__ch {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+  transition-delay: calc(150ms + var(--i) * 30ms);
+}
+
+/* --------------------------------------------------------------------------
+   Work detail
+   -------------------------------------------------------------------------- */
+
+.work-detail {
+  padding-top: clamp(8px, 1.4vw, 22px);
+}
+
+.work-detail__top {
+  display: flex;
+  align-items: baseline;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 6px 0;
+  font-size: clamp(13px, 0.95vw, 15px);
+  font-weight: 500;
+  color: var(--ink-soft);
+  transition: color 0.2s ease;
+}
+
+.back-link:hover {
+  color: var(--ink);
+}
+
+.work-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 32px;
+  margin-top: clamp(24px, 3.6vw, 56px);
+  margin-bottom: clamp(18px, 2.6vw, 40px);
+}
+
+.work-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-variation-settings: "opsz" 96, "wght" 500;
+  font-size: clamp(38px, 5.6vw, 92px);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+
+.work-year {
+  padding-bottom: 0.35em;
+  font-size: clamp(13px, 0.95vw, 15px);
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
+}
+
+.work-plates {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 2vw, 28px);
+}
+
+.work-plate {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.work-plate img {
+  width: auto;
+  max-width: 100%;
+  max-height: min(84vh, 1100px);
+  height: auto;
+}
+
+.work-pager {
+  margin-top: clamp(44px, 6vw, 100px);
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid var(--rule);
+}
+
+.work-pager__link {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4em;
+  padding: clamp(16px, 1.8vw, 26px) 0;
+  text-align: right;
+}
+
+.work-pager__label {
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
+}
+
+.work-pager__name {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-variation-settings: "opsz" 48, "wght" 500;
+  font-size: clamp(24px, 2.8vw, 40px);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  transition: color 0.25s ease;
+}
+
+.work-pager__link:hover .work-pager__name {
+  color: var(--light);
+}
+
+/* --------------------------------------------------------------------------
+   About
+   -------------------------------------------------------------------------- */
+
+.about {
+  padding-top: clamp(10px, 2.6vw, 44px);
+}
+
+.about-lead {
+  padding-bottom: clamp(36px, 5.4vw, 86px);
+}
+
+.epigraph {
+  max-width: 15.5em;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 460;
+  font-variation-settings: "opsz" 72, "wght" 460;
+  font-size: clamp(28px, 4.1vw, 62px);
+  line-height: 1.05;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.epigraph__mark {
+  display: inline-block;
+  margin-right: 0.14em;
+  font-style: normal;
+  color: var(--light);
+  transform: translateY(-0.04em);
+}
+
+.about-panels {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  column-gap: var(--gap);
+  row-gap: var(--gap);
+  align-items: stretch;
+}
+
+.plate {
+  position: relative;
+  border: 1px solid var(--rule);
+  min-width: 0;
+}
+
+.plate--bio {
+  grid-column: 1 / span 11;
+  padding: clamp(22px, 2.6vw, 44px);
+}
+
+.bio-text {
+  font-size: clamp(15.5px, 1.12vw, 17.5px);
+  line-height: 1.62;
+  letter-spacing: 0.001em;
+  color: var(--ink);
+}
+
+.bio-text p + p {
+  margin-top: 1.05em;
+}
+
+.plate--headshot {
+  grid-column: 13 / span 8;
+  overflow: hidden;
+  background: #0c0c0b;
+  min-height: clamp(280px, 30vw, 500px);
+}
+
+.plate--headshot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 44%;
+}
+
+/* Experience — typographic logo wall (swap .wm-* for real marks later) */
+.experience {
+  margin-top: clamp(60px, 8vw, 130px);
+}
+
+.experience__title {
+  margin-bottom: clamp(16px, 1.6vw, 24px);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 470;
+  font-variation-settings: "opsz" 60, "wght" 470;
+  font-size: clamp(26px, 2.9vw, 42px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.logo-wall {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, clamp(124px, 11.8vw, 194px)) auto;
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+}
+
+.logo-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  min-width: 0;
+  padding: clamp(16px, 2vw, 32px);
+  background: var(--paper);
+  text-align: center;
+}
+
+.logo-cell--tiat {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.logo-cell--spectra {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.logo-cell--water {
+  grid-column: 4;
+  grid-row: 1;
+}
+
+.logo-cell--cevera {
+  grid-column: 4;
+  grid-row: 2;
+}
+
+.logo-cell--calarts {
+  grid-column: 2 / span 2;
+  grid-row: 1 / span 2;
+}
+
+.logo-cell--jword {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: clamp(18px, 1.7vw, 26px);
+  text-align: left;
+}
+
+.wm {
+  display: inline-block;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.wm--calarts {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-variation-settings: "opsz" 96, "wght" 560;
+  font-size: clamp(42px, 5.8vw, 96px);
+  letter-spacing: -0.03em;
+}
+
+.wm-note {
+  font-family: var(--font-text);
+  font-size: clamp(12px, 0.88vw, 13.5px);
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
+}
+
+.wm--tiat {
+  font-family: var(--font-text);
+  font-weight: 650;
+  font-size: clamp(28px, 2.6vw, 42px);
+  letter-spacing: -0.045em;
+}
+
+.wm--water {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-variation-settings: "opsz" 48, "wght" 480;
+  font-size: clamp(23px, 2.2vw, 36px);
+  letter-spacing: -0.012em;
+}
+
+.wm--spectra {
+  font-family: var(--font-text);
+  font-weight: 560;
+  font-size: clamp(12px, 0.95vw, 15px);
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.wm--cevera {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 48, "wght" 500;
+  font-size: clamp(25px, 2.3vw, 38px);
+  letter-spacing: -0.015em;
+}
+
+.wm--jword {
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-size: clamp(18px, 1.45vw, 24px);
+  letter-spacing: 0.05em;
+}
+
+/* --------------------------------------------------------------------------
+   Contact
+   -------------------------------------------------------------------------- */
+
+.contact {
+  padding-top: clamp(10px, 2.6vw, 44px);
+}
+
+.contact-plate {
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(420px, 64vh, 780px);
+  padding: clamp(18px, 2.6vw, 44px) clamp(18px, 3vw, 52px) clamp(24px, 3vw, 52px);
+  border: 1px solid var(--rule);
+}
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  column-gap: clamp(12px, 2vw, 32px);
+  padding: clamp(12px, 1.5vw, 24px) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.contact-row:first-child {
+  border-top: 1px solid var(--rule);
+}
+
+.contact-row__word {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 480;
+  font-variation-settings: "opsz" 96, "wght" 480;
+  font-size: clamp(44px, 7.3vw, 120px);
+  line-height: 0.9;
+  letter-spacing: -0.028em;
+  transform-origin: left center;
+  transition: color 0.25s ease, transform 0.55s var(--ease);
+}
+
+.contact-row:hover .contact-row__word,
+.contact-row:focus-visible .contact-row__word {
+  color: var(--light);
+  transform: translateX(clamp(6px, 0.9vw, 16px));
+}
+
+.contact-row__meta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45em;
+  font-size: clamp(12.5px, 0.95vw, 15px);
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.contact-row:hover .contact-row__meta,
+.contact-row:focus-visible .contact-row__meta {
+  color: var(--ink);
+}
+
+.contact-row__arrow {
+  display: inline-block;
+  font-size: 0.95em;
+  transition: transform 0.4s var(--ease);
+}
+
+.contact-row:hover .contact-row__arrow,
+.contact-row:focus-visible .contact-row__arrow {
+  transform: translate(0.14em, -0.14em);
+}
+
+/* --------------------------------------------------------------------------
+   404
+   -------------------------------------------------------------------------- */
+
+.not-found {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(12px, 1.4vw, 20px);
+  min-height: 52vh;
+  padding-block: clamp(48px, 9vw, 130px);
+}
+
+.not-found__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-variation-settings: "opsz" 96, "wght" 500;
+  font-size: clamp(56px, 9vw, 132px);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+
+.not-found__note {
+  color: var(--ink-soft);
+}
+
+.not-found__link {
+  align-self: flex-start;
+  padding: 6px 0;
+  font-weight: 500;
+  color: var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.not-found__link:hover {
+  color: var(--light);
+  border-color: var(--light);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 899px) {
+  /* First screen on phones: the centred name on its own. */
+  .work-hero {
+    min-height: calc(100svh - var(--head-h));
+    padding-block: 24px 48px;
+  }
+
+  .name-block {
+    --lockup-size: clamp(52px, 16.4vw, 112px);
+  }
+
+  .mosaic {
+    column-gap: clamp(14px, 2.6vw, 24px);
+    row-gap: clamp(24px, 4vw, 38px);
+  }
+
+  .mosaic .tile {
+    height: auto;
+    grid-row: auto;
+  }
+
+  /* Full-width plates alternate with a pair of portrait plates. */
+  .tile--fountain {
+    grid-column: 1 / -1;
+    aspect-ratio: 3 / 2;
+  }
+
+  .tile--guestbook,
+  .tile--jword {
+    grid-column: span 6;
+    aspect-ratio: 4 / 5;
+  }
+
+  .tile--void {
+    grid-column: 1 / -1;
+    aspect-ratio: 4 / 3;
+  }
+
+  .tile--screens,
+  .tile--mist {
+    grid-column: 1 / -1;
+    aspect-ratio: 3 / 2;
+  }
+
+  .tile--mir {
+    grid-column: 1 / -1;
+    aspect-ratio: 4 / 1;
+  }
+
+  /* About */
+  .plate--bio {
+    grid-column: 1 / -1;
+  }
+
+  .plate--headshot {
+    grid-column: 1 / -1;
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+    max-height: 78vh;
+  }
+
+  .logo-wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+
+  .logo-cell--calarts {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    min-height: clamp(160px, 34vw, 260px);
+  }
+
+  .logo-cell--tiat,
+  .logo-cell--water,
+  .logo-cell--spectra,
+  .logo-cell--cevera {
+    grid-column: auto;
+    grid-row: auto;
+    min-height: clamp(108px, 22vw, 150px);
+  }
+
+  .logo-cell--jword {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  .contact-row {
+    grid-template-columns: 1fr;
+    row-gap: 10px;
+  }
+
+  .contact-row__meta {
+    justify-self: start;
+  }
+
+  .contact-plate {
+    min-height: 56vh;
+  }
+
+  .site-foot__inner {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .tile:hover,
+  .tile:focus-visible {
+    transform: none;
+  }
+}
