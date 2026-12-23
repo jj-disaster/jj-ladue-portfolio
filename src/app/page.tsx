@@ -72,23 +72,26 @@ export default function WorkPage() {
             every plate keeps its source proportions instead of being cropped
             into a shared row height. */}
         <div className="work-index">
+          {/* Left pair = priority works, read row by row:
+              Mist Migration → fountain-to-be/rain → e=g=g=s=c=r=e=e=n=s → J-Word. */}
           <div className="work-col">
-            <div className="work-stack work-stack--guestbook">
-              <WorkItem work={guestbook} priority order={1} />
+            <div className="work-stack work-stack--mist">
+              <WorkItem work={mist} priority order={1} />
+              <WorkItem work={screens} order={3} />
             </div>
-            <div className="work-stack work-stack--void">
-              <WorkItem work={voidWork} order={3} />
+            <div className="work-stack work-stack--fountain">
+              <WorkItem work={fountain} priority order={2} />
+              <WorkItem work={jword} order={4} />
             </div>
           </div>
 
+          {/* Right pair = the rest: Guest Book, then Void. */}
           <div className="work-col">
-            <div className="work-stack work-stack--mist">
-              <WorkItem work={mist} priority order={2} />
-              <WorkItem work={jword} order={5} />
+            <div className="work-stack work-stack--guestbook">
+              <WorkItem work={guestbook} priority order={5} />
             </div>
-            <div className="work-stack work-stack--screens">
-              <WorkItem work={fountain} order={4} />
-              <WorkItem work={screens} order={6} />
+            <div className="work-stack work-stack--void">
+              <WorkItem work={voidWork} order={6} />
             </div>
           </div>
         </div>

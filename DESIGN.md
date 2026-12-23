@@ -84,8 +84,8 @@ Self-hosted via `@fontsource-variable`; no external font requests.
   `--head-h: clamp(58px, 4.6vw, 78px)`.
 - The Work index uses a **4-column staggered field** on desktop (≥ 770px) that
   flattens to **one full-width column** below 770px, modeled on Sodeoka's
-  column-first archive; About panels use a 12-column grid. Gutters and page
-  margins supply the "paper around" every plate.
+  column-first archive; About stacks a full-width headshot above an open bio
+  column. Gutters and page margins supply the "paper around" every plate.
 - Surfaces are flat and **unboxed**: no borders, frames, cards or boxed grids
   around content; only horizontal hairlines separate footer/pager/contact rows.
   No border-radius on content, no drop shadows.
@@ -129,9 +129,10 @@ The layout is an open visual index, not a row-based mosaic: equal-width
 columns start on one line and flow independently from there, so their heights
 ragged naturally as plates keep their source proportions.
 
-- **Desktop (≥ 770px): 4 equal columns**, grouped into two pairs. Column 1 is
-  **Guest Book**, column 2 is **Void**, column 3 is **Mist Migration → J-Word**,
-  and column 4 is **fountain-to-be/rain → e=g=g=s=c=r=e=e=n=s**. All four
+- **Desktop (≥ 770px): 4 equal columns**, grouped into two pairs. The left
+  pair is the priority block, read row by row: column 1 **Mist Migration →
+  e=g=g=s=c=r=e=e=n=s**, column 2 **fountain-to-be/rain → J-Word**. The right
+  pair holds the rest: column 3 **Guest Book**, column 4 **Void**. All four
   columns share the same top line and gap; there are no forced row breaks or
   shared tile heights. (Sodeoka uses 5 columns; 4 keeps JJ's six index works
   balanced without two near-empty columns.)
@@ -148,18 +149,20 @@ ragged naturally as plates keep their source proportions.
   `object-fit` crop.
 - **Hover / focus:** the image grows **2 %** (`scale(1.02)`) inside the paper
   gutters and the title turns projection blue.
-- **Order in `works`:** Guest Book → Mist Migration → Void →
+- **Catalogue order in `works`:** Guest Book → Mist Migration → Void →
   fountain-to-be/rain → e=g=g=s=c=r=e=e=n=s → Machine Lab Show → J-Word.
-  This still drives the detail-page "next work" chain.
+  This still drives the detail-page "next work" chain; the Work index display
+  priority is set separately via column placement + mobile `--order`.
 - **Touch:** no hover scaling; tapping opens the work detail.
 
 **Mobile index (≤ 769px): one full-width column**
 - Matching Sodeoka's `mobile full_width` switch at 770px, the desktop column
   wrappers unwrap (`display: contents`) and every plate becomes a full-width
   single-column item with its caption below (~8–12px between items).
-- Mobile reading order alternates formats rather than stacking both portraits:
-  Guest Book → Mist Migration → Void → fountain-to-be/rain → J-Word →
-  e=g=g=s=c=r=e=e=n=s → Machine Lab Show.
+- Mobile reading order follows priority of importance (alternating formats
+  rather than stacking both portraits): Mist Migration →
+  fountain-to-be/rain → e=g=g=s=c=r=e=e=n=s → J-Word → Guest Book → Void →
+  Machine Lab Show.
 - Between 770px and 899px the Work index already uses the 4-column desktop
   field, while the hero/About layout breakpoint remains 900px.
 
@@ -180,11 +183,11 @@ ragged naturally as plates keep their source proportions.
 1. **Epigraph** — `»` (projection blue) + one italic Bodoni line drawn from
    the bio: *"The elegance of a medium is in the forms hidden inside it."*
    Editable via `profile.valueLine`.
-2. **Bio + Head Shot** — equal halves of the 12-column grid on desktop
-   (cols 1–6 / 7–12), same height, flush to both page margins. Bio is open text
-   directly on the paper (no border/frame) with `text-wrap: pretty`; the head
-   shot fills the right half as a landscape crop of the square photo
-   (`object-position: 50% 42%`), keeping the face centred.
+2. **Head Shot above Bio** — stacked vertically at every width. The head shot
+   sits first as a full-width cinematic plate (desktop `height: clamp(320px,
+   42vw, 600px)`, `object-position: 50% 46%`), keeping the face centred. Below
+   it, the open bio text (no border/frame) sits at a readable `max-width: 42em`
+   with `text-wrap: pretty`, flush to the left page margin.
 3. **Experience** — italic Bodoni heading + open **typographic logo field**
    (no cell borders or fill — spacing and alignment group the marks):
    - Desktop 4-column grid: **CalArts** centred across cols 2–3 (two rows) with
@@ -197,8 +200,7 @@ ragged naturally as plates keep their source proportions.
 
 **Mobile / tablet (< 900px)**
 - Panels stack as one column capped at **600px** (prevents over-wide bio lines
-  on tablets): open bio text → compact **4:3 landscape head shot** (replaces
-  the former oversized 4:5 portrait).
+  on tablets): **4:3 landscape head shot** first, then open bio text below.
 - Experience logo wall becomes 2 columns, keeping the desktop pairing:
   CalArts full-width row, then `tiat | Water & Power`, then
   `SPECTRA STUDIO | Cevera Yoon`, then the J-WORD band stacked left.
@@ -308,8 +310,8 @@ kept after the sharper split-flap flip was tried and rejected):
 
 | Breakpoint | Behaviour |
 |---|---|
-| `≥ 900px` | Work index in 4 equal staggered columns + full-width horizon; Work hero centred; About panels 6/6; logo wall 4-col + band; Contact rows single line word + right meta. |
-| `770–899px` | Work index stays 4-column desktop field; Work hero full first screen; About stacks (panels max-width 600px, open bio text, 4:3 head shot); open logo field 2-col with paired columns. |
+| `≥ 900px` | Work index in 4 equal staggered columns + full-width horizon; Work hero centred; About full-width headshot above open bio; logo field 4-col + band; Contact rows single line word + right meta. |
+| `770–899px` | Work index stays 4-column desktop field; Work hero full first screen; About stacks (panels max-width 600px, 4:3 head shot first, open bio text below); open logo field 2-col with paired columns. |
 | `≤ 769px` | Work index flattens to one full-width column with captions below (Sodeoka's 770px switch); mobile order alternates portrait/landscape plates; Viewport-based clamp typography scales down. |
 | `≤ 640px` | Contact rows stack word over meta; contact list min-height 56vh; footer stacks. |
 | Hover capability | Hover effects only where hover exists; touch gets labels + tap states. |
@@ -436,6 +438,10 @@ All copy and catalogue data live in `src/lib/content.ts`:
     horizontal row hairlines; footer/pager rules remain. No boxes around content.
 16. **Crisp image edges** — removed the four-side CSS mask feather from Work
     index plates; images now run to hard, unfiltered edges.
+17. **Priority reorder + headshot first** — Work index now leads with priority:
+    Mist Migration → fountain-to-be/rain → e=g=g=s=c=r=e=e=n=s → J-Word, then
+    Guest Book, Void, and the closing Machine Lab horizon. About stacks a
+    full-width headshot above the open bio at every breakpoint.
 
 ---
 

@@ -24,14 +24,6 @@ export default function AboutPage() {
         </section>
 
         <section className="about-panels" aria-label="Biography">
-          <div className="plate plate--bio">
-            <div className="bio-text">
-              {profile.bio.map((paragraph) => (
-                <p key={paragraph.slice(0, 24)}>{paragraph}</p>
-              ))}
-            </div>
-          </div>
-
           <figure className="plate plate--headshot">
             <img
               src={asset(profile.headshot.src)}
@@ -41,6 +33,14 @@ export default function AboutPage() {
               decoding="async"
             />
           </figure>
+
+          <div className="plate plate--bio">
+            <div className="bio-text">
+              {profile.bio.map((paragraph) => (
+                <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
         </section>
 
         <section className="experience" aria-labelledby="experience-title">
