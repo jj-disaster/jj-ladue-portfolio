@@ -10,6 +10,9 @@ Work, About and Contact each sit over a fixed particle backdrop — the artist's
 TouchDesigner particle renders inverted to black particles on paper, zoomed in
 and drifting slowly as the page scrolls.
 
+The full design goals, visual system, page blueprints, motion rules and
+decision log are in [`DESIGN.md`](./DESIGN.md).
+
 ## Run
 
 ```bash
