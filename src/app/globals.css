@@ -305,17 +305,23 @@ button {
   height: 0.07em;
   margin-left: 0.035em;
   background: var(--ink);
+  opacity: 0;
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 0.22s var(--ease-tip);
+  transition:
+    transform 0.22s var(--ease-tip),
+    opacity 0.18s ease;
   pointer-events: none;
 }
 
 .lockup:hover .lockup__cursor,
 .lockup:focus-within .lockup__cursor,
 .lockup:has(.lockup__toggle[aria-pressed="true"]) .lockup__cursor {
+  opacity: 1;
   transform: scaleX(1);
-  transition: transform 0.3s var(--ease-snap) 0.04s;
+  transition:
+    transform 0.3s var(--ease-snap) 0.04s,
+    opacity 0.2s ease 0.06s;
 }
 
 .lockup__word {
@@ -510,8 +516,9 @@ button {
 
 /* Name swap — a split-flap flip, letter by letter. Each glyph tips away
    around its own horizontal axis (local perspective, so every letter flips
-   like its own tile) before the next one lands: no blur, no drift, only
-   crisp 3D rotation and a quick opacity snap. The block never moves. */
+   like its own tile) before the next one lands, with a slight fade riding
+   along each flip: no blur, no drift, just crisp 3D rotation and a gentle
+   opacity dissolve. The block never moves or reflows. */
 .lockup__ch {
   display: inline-block;
   transform-origin: 50% 52%;
@@ -524,7 +531,7 @@ button {
   transform: perspective(4em) rotateX(0deg);
   transition:
     transform 0.32s var(--ease-snap) calc(160ms + var(--i) * 28ms),
-    opacity 0.1s linear calc(160ms + var(--i) * 28ms);
+    opacity 0.3s ease calc(160ms + var(--i) * 28ms);
 }
 
 .lockup__w--new .lockup__ch {
@@ -533,7 +540,7 @@ button {
   transform: perspective(4em) rotateX(88deg);
   transition:
     transform 0.24s var(--ease-tip) calc(var(--i) * 12ms),
-    opacity 0.08s linear calc(var(--i) * 12ms + 80ms);
+    opacity 0.22s ease calc(var(--i) * 12ms + 30ms);
 }
 
 /* Active state: hover, keyboard focus, or tap-pinned. LADUE clears first,
@@ -545,7 +552,7 @@ button {
   transform: perspective(4em) rotateX(-88deg);
   transition:
     transform 0.22s var(--ease-tip) calc(var(--i) * 12ms),
-    opacity 0.08s linear calc(var(--i) * 12ms + 70ms);
+    opacity 0.22s ease calc(var(--i) * 12ms + 30ms);
 }
 
 .lockup:hover .lockup__w--new .lockup__ch,
@@ -555,7 +562,7 @@ button {
   transform: perspective(4em) rotateX(0deg);
   transition:
     transform 0.38s var(--ease-snap) calc(190ms + var(--i) * 34ms),
-    opacity 0.08s linear calc(190ms + var(--i) * 34ms);
+    opacity 0.3s ease calc(190ms + var(--i) * 34ms);
 }
 
 /* --------------------------------------------------------------------------
