@@ -19,9 +19,6 @@
   --head-h: clamp(58px, 4.6vw, 78px);
   --maxw: 1760px;
   --ease: cubic-bezier(0.22, 0.8, 0.2, 1);
-  /* Sharp pair for the name flip: snaps into place, tips away quickly. */
-  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-tip: cubic-bezier(0.7, 0, 0.84, 0);
 }
 
 *,
@@ -253,7 +250,7 @@ button {
 }
 
 /* The lock-up: both words overlap in one cell so the block never reflows
-   when LADUE flips into DISASTER. Centred at rest and on hover. */
+   when LADUE dissolves into DISASTER. Centred at rest and on hover. */
 .name-block {
   --lockup-size: clamp(84px, 11.5vw, 196px);
   position: relative;
@@ -305,23 +302,16 @@ button {
   height: 0.07em;
   margin-left: 0.035em;
   background: var(--ink);
-  opacity: 0;
   transform: scaleX(0);
   transform-origin: left center;
-  transition:
-    transform 0.22s var(--ease-tip),
-    opacity 0.18s ease;
+  transition: transform 0.5s var(--ease) 0.08s;
   pointer-events: none;
 }
 
 .lockup:hover .lockup__cursor,
 .lockup:focus-within .lockup__cursor,
 .lockup:has(.lockup__toggle[aria-pressed="true"]) .lockup__cursor {
-  opacity: 1;
   transform: scaleX(1);
-  transition:
-    transform 0.3s var(--ease-snap) 0.04s,
-    opacity 0.2s ease 0.06s;
 }
 
 .lockup__word {
@@ -514,55 +504,53 @@ button {
   object-position: 50% 50%;
 }
 
-/* Name swap — a split-flap flip, letter by letter. Each glyph tips away
-   around its own horizontal axis (local perspective, so every letter flips
-   like its own tile) before the next one lands, with a slight fade riding
-   along each flip: no blur, no drift, just crisp 3D rotation and a gentle
-   opacity dissolve. The block never moves or reflows. */
+/* Name swap — a soft projected dissolve: each letter of LADUE lifts
+   slightly, blurs and fades; each letter of DISASTER resolves out of a blur
+   from just below, left to right. Only transform, opacity and blur animate,
+   so the block never moves or reflows. */
 .lockup__ch {
   display: inline-block;
-  transform-origin: 50% 52%;
-  backface-visibility: hidden;
+  will-change: transform, opacity, filter;
+  transition:
+    transform 0.6s var(--ease),
+    opacity 0.42s ease,
+    filter 0.6s var(--ease);
 }
 
-/* Resting: LADUE face-on; DISASTER tipped edge-on and hidden. */
+/* Resting: LADUE present, DISASTER waiting just below out of focus. */
 .lockup__w--old .lockup__ch {
   opacity: 1;
-  transform: perspective(4em) rotateX(0deg);
-  transition:
-    transform 0.32s var(--ease-snap) calc(160ms + var(--i) * 28ms),
-    opacity 0.3s ease calc(160ms + var(--i) * 28ms);
+  transform: translateY(0);
+  filter: blur(0);
+  transition-delay: calc(130ms + var(--i) * 26ms);
 }
 
 .lockup__w--new .lockup__ch {
   color: var(--light);
   opacity: 0;
-  transform: perspective(4em) rotateX(88deg);
-  transition:
-    transform 0.24s var(--ease-tip) calc(var(--i) * 12ms),
-    opacity 0.22s ease calc(var(--i) * 12ms + 30ms);
+  transform: translateY(0.14em);
+  filter: blur(0.06em);
+  transition-delay: calc(var(--i) * 14ms);
 }
 
-/* Active state: hover, keyboard focus, or tap-pinned. LADUE clears first,
-   then DISASTER flips in one letter after another. */
+/* Active state: hover, keyboard focus, or tap-pinned. */
 .lockup:hover .lockup__w--old .lockup__ch,
 .lockup:focus-within .lockup__w--old .lockup__ch,
 .lockup:has(.lockup__toggle[aria-pressed="true"]) .lockup__w--old .lockup__ch {
   opacity: 0;
-  transform: perspective(4em) rotateX(-88deg);
-  transition:
-    transform 0.22s var(--ease-tip) calc(var(--i) * 12ms),
-    opacity 0.22s ease calc(var(--i) * 12ms + 30ms);
+  transform: translateY(-0.14em);
+  filter: blur(0.06em);
+  transition-duration: 0.42s, 0.34s, 0.42s;
+  transition-delay: calc(var(--i) * 20ms);
 }
 
 .lockup:hover .lockup__w--new .lockup__ch,
 .lockup:focus-within .lockup__w--new .lockup__ch,
 .lockup:has(.lockup__toggle[aria-pressed="true"]) .lockup__w--new .lockup__ch {
   opacity: 1;
-  transform: perspective(4em) rotateX(0deg);
-  transition:
-    transform 0.38s var(--ease-snap) calc(190ms + var(--i) * 34ms),
-    opacity 0.3s ease calc(190ms + var(--i) * 34ms);
+  transform: translateY(0);
+  filter: blur(0);
+  transition-delay: calc(150ms + var(--i) * 30ms);
 }
 
 /* --------------------------------------------------------------------------
