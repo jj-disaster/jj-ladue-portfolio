@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import PageBackground from "@/components/PageBackground";
 import { profile } from "@/lib/content";
-import { asset } from "@/lib/asset";
 
 export const metadata: Metadata = {
   title: "About",
@@ -24,16 +23,6 @@ export default function AboutPage() {
         </section>
 
         <section className="about-panels" aria-label="Biography">
-          <figure className="plate plate--headshot">
-            <img
-              src={asset(profile.headshot.src)}
-              width={886}
-              height={886}
-              alt={profile.headshot.alt}
-              decoding="async"
-            />
-          </figure>
-
           <div className="plate plate--bio">
             <div className="bio-text">
               {profile.bio.map((paragraph) => (

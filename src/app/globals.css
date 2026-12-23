@@ -665,11 +665,10 @@ button {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: clamp(24px, 3.2vw, 52px);
 }
 
-/* No frame around the headshot/bio — they sit directly on the paper, stacked
-   headshot first, then an open bio column at a readable line length. */
+/* No frame around the bio — it sits directly on the paper at a readable
+   line length. */
 .plate {
   position: relative;
   min-width: 0;
@@ -690,22 +689,6 @@ button {
 
 .bio-text p + p {
   margin-top: 1.05em;
-}
-
-.plate--headshot {
-  width: 100%;
-  height: clamp(320px, 42vw, 600px);
-  overflow: hidden;
-  background: #0c0c0b;
-}
-
-.plate--headshot img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 46%;
 }
 
 /* Experience — typographic logo wall (swap .wm-* for real marks later) */
@@ -998,20 +981,14 @@ button {
     --lockup-size: clamp(52px, 16.4vw, 112px);
   }
 
-  /* About — one clean column capped at 600px: epigraph, head shot above the
-     open bio, then the logo field with the side venues stacked in columns. */
+  /* About — one clean column capped at 600px: epigraph, open bio, then the
+     logo field with the side venues stacked in columns. */
   .about-lead {
     padding-bottom: clamp(24px, 4.6vw, 38px);
   }
 
   .about-panels {
-    gap: clamp(18px, 3.6vw, 28px);
     max-width: 600px;
-  }
-
-  .plate--headshot {
-    height: auto;
-    aspect-ratio: 4 / 3;
   }
 
   .experience {

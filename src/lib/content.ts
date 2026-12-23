@@ -135,10 +135,6 @@ export const profile = {
     "jj_disaster (JJ LaDue) is a LA based new media artist and creative technologist. Their work, spanning visual art, live visuals, system design, interactive/immersive installation and more, investigates structure, form, and minimalism, focusing on the intuitive connection between the technological interface and the art that it produces, highlighting the elegance of the forms that exist hidden inside of the digital medium. It forcefully transports the viewer into endearing, familiar, alien digital spaces that remain unrecognizable.",
     "Their process focuses on real-time computing, holding the emotional connection to the software as dear as the work that it produces. They represent the visual half of audiovisual group J-word. They’ve showcased work at tiat, Water & Power, Spectra Studio, Cevera Yoon, and many works at CalArts, where they currently study for Creative Computing (grad. 2028).",
   ],
-  headshot: {
-    src: "/headshot.jpg",
-    alt: "JJ LaDue smiling in low light, wearing a thin chain necklace and dark top.",
-  },
   /** Typographic stand-ins for logos — swap for real SVG/PNG marks when available. */
   experience: {
     central: { name: "CalArts", note: "Creative Computing, graduating 2028" },

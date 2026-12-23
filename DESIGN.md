@@ -84,8 +84,8 @@ Self-hosted via `@fontsource-variable`; no external font requests.
   `--head-h: clamp(58px, 4.6vw, 78px)`.
 - The Work index uses a **4-column staggered field** on desktop (≥ 770px) that
   flattens to **one full-width column** below 770px, modeled on Sodeoka's
-  column-first archive; About stacks a full-width headshot above an open bio
-  column. Gutters and page margins supply the "paper around" every plate.
+  column-first archive; About is an open bio column with no image. Gutters and
+  page margins supply the "paper around" every plate.
 - Surfaces are flat and **unboxed**: no borders, frames, cards or boxed grids
   around content; only horizontal hairlines separate footer/pager/contact rows.
   No border-radius on content, no drop shadows.
@@ -183,11 +183,9 @@ ragged naturally as plates keep their source proportions.
 1. **Epigraph** — `»` (projection blue) + one italic Bodoni line drawn from
    the bio: *"The elegance of a medium is in the forms hidden inside it."*
    Editable via `profile.valueLine`.
-2. **Head Shot above Bio** — stacked vertically at every width. The head shot
-   sits first as a full-width cinematic plate (desktop `height: clamp(320px,
-   42vw, 600px)`, `object-position: 50% 46%`), keeping the face centred. Below
-   it, the open bio text (no border/frame) sits at a readable `max-width: 42em`
-   with `text-wrap: pretty`, flush to the left page margin.
+2. **Bio** — open text directly on the paper (no border/frame, no headshot),
+   sitting at a readable `max-width: 42em` with `text-wrap: pretty`, flush to
+   the left page margin.
 3. **Experience** — italic Bodoni heading + open **typographic logo field**
    (no cell borders or fill — spacing and alignment group the marks):
    - Desktop 4-column grid: **CalArts** centred across cols 2–3 (two rows) with
@@ -310,8 +308,8 @@ kept after the sharper split-flap flip was tried and rejected):
 
 | Breakpoint | Behaviour |
 |---|---|
-| `≥ 900px` | Work index in 4 equal staggered columns + full-width horizon; Work hero centred; About full-width headshot above open bio; logo field 4-col + band; Contact rows single line word + right meta. |
-| `770–899px` | Work index stays 4-column desktop field; Work hero full first screen; About stacks (panels max-width 600px, 4:3 head shot first, open bio text below); open logo field 2-col with paired columns. |
+| `≥ 900px` | Work index in 4 equal staggered columns + full-width horizon; Work hero centred; About open bio column (no headshot); logo field 4-col + band; Contact rows single line word + right meta. |
+| `770–899px` | Work index stays 4-column desktop field; Work hero full first screen; About open bio capped at 600px; open logo field 2-col with paired columns. |
 | `≤ 769px` | Work index flattens to one full-width column with captions below (Sodeoka's 770px switch); mobile order alternates portrait/landscape plates; Viewport-based clamp typography scales down. |
 | `≤ 640px` | Contact rows stack word over meta; contact list min-height 56vh; footer stacks. |
 | Hover capability | Hover effects only where hover exists; touch gets labels + tap states. |
@@ -338,7 +336,7 @@ containers are width-constrained (`.shell` max 1760px, About mobile stack max
   {year}"); images are decorative (`alt=""`) since the visible caption below
   carries the title and year.
 - Artwork/hero images have written alt text in `content.ts` (including the
-  Mist Migration, Void, J-Word etc. descriptions); the headshot has alt text;
+  Mist Migration, Void, J-Word etc. descriptions);
   backdrops and caption chips are `aria-hidden`/empty alt.
 - Touch targets: nav links padded, work plates large; captions sit inside the
   same link and need no pointer handling.
@@ -352,7 +350,7 @@ containers are width-constrained (`.shell` max 1760px, About mobile stack max
 
 All copy and catalogue data live in `src/lib/content.ts`:
 `works` (array, order = detail-page next-work chain), `profile`
-(`valueLine`, `bio`, `headshot`, `experience`, `contact`).
+(`valueLine`, `bio`, `experience`, `contact`).
 
 **Placeholders to replace before launch (flagged in code/README):**
 - **Email** `hello@jjdisaster.com` (`profile.contact.email`).
@@ -442,6 +440,9 @@ All copy and catalogue data live in `src/lib/content.ts`:
     Mist Migration → fountain-to-be/rain → e=g=g=s=c=r=e=e=n=s → J-Word, then
     Guest Book, Void, and the closing Machine Lab horizon. About stacks a
     full-width headshot above the open bio at every breakpoint.
+18. **Headshot removed** — took the headshot off the About page entirely (data,
+    CSS, and `public/headshot.jpg`); About is now epigraph → open bio →
+    Experience.
 
 ---
 

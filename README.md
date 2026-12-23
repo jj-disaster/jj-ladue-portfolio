@@ -49,7 +49,7 @@ On a custom domain or a `<user>.github.io` repo, build without `PAGES_BASE_PATH`
 |---|---|
 | `/` | Work — a centred `JJ / LADUE` hero (full first screen on phones, where the name sits mid-screen) over a Sodeoka-style column index: 4 equal top-aligned columns at 770px and up, flattening to one full-width column below 770px (Sodeoka's exact breakpoint). Priority order leads: Mist Migration, fountain-to-be/rain, e=g=g=s=c=r=e=e=n=s, J-Word, then Guest Book, Void, and the Machine Lab Show panorama. On desktop the priority four form a 2×2 block in the left column pair and Guest Book / Void sit in the right pair; on mobile all six run single-file in that exact priority order. Every plate is uncropped with crisp edges (no edge feathering), grows ~2% on hover, and carries an always-visible caption below (title left, year right). Backdrop: `work.jpg` (postershit.10). |
 | `/work/[slug]` | One work, full plates on paper, with a "next work" link (following the `works` list order). Void shows both images. |
-| `/about` | `»` epigraph → full-width Head Shot above open Bio text (no frames) → open Experience logo field (CalArts centre, four venues flanking, J-WORD band, spacing only). Backdrop: `about.jpg` (postershit.7). |
+| `/about` | `»` epigraph → open Bio text (no headshot, no frames) → open Experience logo field (CalArts centre, four venues flanking, J-WORD band, spacing only). Backdrop: `about.jpg` (postershit.7). |
 | `/contact` | Open, unboxed list with horizontal row rules: Email, Instagram, Resume as oversized links. Backdrop: `contact.jpg` (postershit.8). |
 | anything else | Minimal 404. |
 
@@ -75,7 +75,6 @@ src/
 public/
   media/works/            Optimised work images
   media/backgrounds/      Inverted particle backdrops (about / contact / work)
-  headshot.jpg            Head shot
   resume.pdf              Placeholder PDF
 scripts/
   invert-backgrounds.py   Regenerate a backdrop from a source particle render
