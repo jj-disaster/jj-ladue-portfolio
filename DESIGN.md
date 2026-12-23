@@ -82,10 +82,10 @@ Self-hosted via `@fontsource-variable`; no external font requests.
 - `.shell`: max-width 1760px, side padding `clamp(16px, 3.2vw, 52px)`.
 - Grid gutter token `--gap: clamp(10px, 1.4vw, 22px)`; header height
   `--head-h: clamp(58px, 4.6vw, 78px)`.
-- The Work index uses a **4-column staggered field** (two columns on
-  tablet/mobile) modeled on Sodeoka's column-first archive; About panels use a
-  12-column grid. Gutters and page margins supply the "paper around" every
-  plate.
+- The Work index uses a **4-column staggered field** on desktop (≥ 770px) that
+  flattens to **one full-width column** below 770px, modeled on Sodeoka's
+  column-first archive; About panels use a 12-column grid. Gutters and page
+  margins supply the "paper around" every plate.
 - Surfaces are flat: 1px `--rule` borders for plates and the logo wall, no
   border-radius on content, no drop shadows.
 
@@ -128,11 +128,15 @@ The layout is an open visual index, not a row-based mosaic: equal-width
 columns start on one line and flow independently from there, so their heights
 ragged naturally as plates keep their source proportions.
 
-- **Desktop (≥ 900px): 4 equal columns**, grouped into two pairs. Column 1 is
+- **Desktop (≥ 770px): 4 equal columns**, grouped into two pairs. Column 1 is
   **Guest Book**, column 2 is **Void**, column 3 is **Mist Migration → J-Word**,
   and column 4 is **fountain-to-be/rain → e=g=g=s=c=r=e=e=n=s**. All four
   columns share the same top line and gap; there are no forced row breaks or
-  shared tile heights.
+  shared tile heights. (Sodeoka uses 5 columns; 4 keeps JJ's six index works
+  balanced without two near-empty columns.)
+- **Vertical rhythm:** tight, as on Sodeoka — small captions sit immediately
+  below images, and the next plate follows after ~12–16px on desktop (no large
+  gaps between rows).
 - **Machine Lab Show** closes the page below the column field as a full-width,
   uncropped `2560/360` particle horizon.
 - **Captions:** every item has a quiet caption **below** its image — title
@@ -148,13 +152,15 @@ ragged naturally as plates keep their source proportions.
   This still drives the detail-page "next work" chain.
 - **Touch:** no hover scaling; tapping opens the work detail.
 
-**Tablet / mobile index (< 900px): 2 equal columns**
-- Left column: Guest Book → Void (the two portrait plates).
-- Right column: Mist Migration → J-Word → fountain-to-be/rain →
-  e=g=g=s=c=r=e=e=n=s (the landscape plates).
-- Both columns flow independently from the same top line, so the shorter
-  landscape stack sits beside the taller portrait stack; captions stay below
-  each plate. Machine Lab Show follows full-width below.
+**Mobile index (≤ 769px): one full-width column**
+- Matching Sodeoka's `mobile full_width` switch at 770px, the desktop column
+  wrappers unwrap (`display: contents`) and every plate becomes a full-width
+  single-column item with its caption below (~8–12px between items).
+- Mobile reading order alternates formats rather than stacking both portraits:
+  Guest Book → Mist Migration → Void → fountain-to-be/rain → J-Word →
+  e=g=g=s=c=r=e=e=n=s → Machine Lab Show.
+- Between 770px and 899px the Work index already uses the 4-column desktop
+  field, while the hero/About layout breakpoint remains 900px.
 
 ### Work detail — `/work/[slug]/`
 
@@ -300,7 +306,8 @@ kept after the sharper split-flap flip was tried and rejected):
 | Breakpoint | Behaviour |
 |---|---|
 | `≥ 900px` | Work index in 4 equal staggered columns + full-width horizon; Work hero centred; About panels 6/6; logo wall 4-col + band; Contact rows single line word + right meta. |
-| `≤ 899px` | Work index folds into 2 equal columns (portrait pair left, landscape group right) with captions below; Work hero full first screen; About stacks (panels max-width 600px, bio card, 4:3 head shot); logo wall 2-col with paired columns; Viewport-based clamp typography scales down. |
+| `770–899px` | Work index stays 4-column desktop field; Work hero full first screen; About stacks (panels max-width 600px, bio card, 4:3 head shot); logo wall 2-col with paired columns. |
+| `≤ 769px` | Work index flattens to one full-width column with captions below (Sodeoka's 770px switch); mobile order alternates portrait/landscape plates; Viewport-based clamp typography scales down. |
 | `≤ 640px` | Contact rows stack word over meta; contact plate min-height 56vh; footer stacks. |
 | Hover capability | Hover effects only where hover exists; touch gets labels + tap states. |
 | Motion preference | `prefers-reduced-motion: reduce` → static backdrop, no plate scale, instant name swap. |
@@ -409,10 +416,17 @@ All copy and catalogue data live in `src/lib/content.ts`:
     deploy at `https://jj-disaster.github.io/jj-ladue-portfolio/`.
 13. **Work index redesign (Sodeoka reference)** — replaced the 12-column, 3-row
     mosaic with a Sodeoka-style column-first index: top-aligned equal columns
-    flowing independently (4 on desktop, 2 on tablet/mobile), native image
-    aspect ratios with no crop, captions below each plate (title left, year
-    right, always visible), and Machine Lab Show as the closing full-width
-    horizon. Hero name lock-up and particle paper system unchanged.
+    flowing independently, native image aspect ratios with no crop, captions
+    below each plate (title left, year right, always visible), and Machine Lab
+    Show as the closing full-width horizon. Hero name lock-up and particle
+    paper system unchanged.
+14. **Sodeoka mobile recheck** — proper image-loaded captures + DOM measurements
+    showed Sodeoka is one full-width column through 769px (body class `mobile
+    full_width`) and switches to its multi-column desktop field at exactly
+    770px, with tight ~7–15px vertical item gaps. Our index was updated to that
+    breakpoint: one full-width mobile column with alternating portrait/landscape
+    order, tighter desktop/mobile gaps, and the same 4-column desktop field
+    (kept at 4 rather than Sodeoka's 5 to balance JJ's six index works).
 
 ---
 

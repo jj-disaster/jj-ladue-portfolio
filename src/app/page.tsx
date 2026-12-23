@@ -22,15 +22,19 @@ function WorkItem({
   work,
   priority = false,
   className = "",
+  order,
 }: {
   work: Work;
   priority?: boolean;
   className?: string;
+  /** Reading order when the desktop columns flatten into one mobile column. */
+  order?: number;
 }) {
   return (
     <Link
       href={`/work/${work.slug}/`}
       className={`work-item ${className}`}
+      style={order ? ({ "--order": order } as React.CSSProperties) : undefined}
       aria-label={`View ${work.title}, ${work.year}`}
     >
       <span className="work-item__frame">
@@ -70,21 +74,21 @@ export default function WorkPage() {
         <div className="work-index">
           <div className="work-col">
             <div className="work-stack work-stack--guestbook">
-              <WorkItem work={guestbook} priority />
+              <WorkItem work={guestbook} priority order={1} />
             </div>
             <div className="work-stack work-stack--void">
-              <WorkItem work={voidWork} />
+              <WorkItem work={voidWork} order={3} />
             </div>
           </div>
 
           <div className="work-col">
             <div className="work-stack work-stack--mist">
-              <WorkItem work={mist} priority />
-              <WorkItem work={jword} />
+              <WorkItem work={mist} priority order={2} />
+              <WorkItem work={jword} order={5} />
             </div>
             <div className="work-stack work-stack--screens">
-              <WorkItem work={fountain} />
-              <WorkItem work={screens} />
+              <WorkItem work={fountain} order={4} />
+              <WorkItem work={screens} order={6} />
             </div>
           </div>
         </div>

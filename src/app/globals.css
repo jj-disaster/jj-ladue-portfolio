@@ -359,7 +359,8 @@ button {
    columns on desktop start on one line and flow independently from there;
    plates keep their native proportions (no crop, no forced shared row height)
    and carry a quiet caption below the image so the index reads without
-   hovering. Two pairs of columns fold into two columns on tablet/mobile. */
+   hovering. At 769px and below the whole field flattens into one full-width
+   column, matching Sodeoka's breakpoint. */
 .work-index {
   --index-gap: clamp(20px, 2.2vw, 40px);
   display: grid;
@@ -379,7 +380,7 @@ button {
 .work-stack {
   display: flex;
   flex-direction: column;
-  gap: clamp(26px, 2.8vw, 46px);
+  gap: clamp(12px, 1vw, 16px);
   min-width: 0;
 }
 
@@ -387,7 +388,7 @@ button {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: clamp(7px, 0.65vw, 11px);
+  gap: clamp(4px, 0.4vw, 6px);
   min-width: 0;
   -webkit-tap-highlight-color: transparent;
 }
@@ -454,7 +455,7 @@ button {
   transition: transform 0.55s var(--ease);
   /* Feather each plate's edges into the page so the image dissolves into the
      particle paper behind it. The mask lives on the image, so it travels with
-     the plate as it grows on hover while the label above stays crisp. */
+     the plate as it grows on hover while the caption below stays crisp. */
   --fade-x: clamp(6px, 0.72vw, 13px);
   --fade-y: clamp(6px, 0.78vw, 14px);
   -webkit-mask-image:
@@ -971,6 +972,31 @@ button {
    Responsive
    -------------------------------------------------------------------------- */
 
+/* Sodeoka's mobile switch is 770px: below it the whole index becomes one
+   full-width column. Unwrap the desktop pairs/stacks so every item is a direct
+   flex child and can take its mobile reading order (alternating portrait and
+   landscape plates instead of stacking both portraits together). */
+@media (max-width: 769px) {
+  .work-index {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(8px, 1.6vw, 12px);
+  }
+
+  .work-col,
+  .work-stack {
+    display: contents;
+  }
+
+  .work-item {
+    order: var(--order, 0);
+  }
+
+  .work-horizon {
+    margin-top: clamp(34px, 5vw, 48px);
+  }
+}
+
 @media (max-width: 899px) {
   /* First screen on phones: the centred name on its own. */
   .work-hero {
@@ -980,26 +1006,6 @@ button {
 
   .name-block {
     --lockup-size: clamp(52px, 16.4vw, 112px);
-  }
-
-  /* Work index — each desktop pair becomes one mobile column, so the two
-     stacks keep flowing independently on small screens. */
-  .work-index {
-    --index-gap: clamp(12px, 3vw, 24px);
-  }
-
-  .work-col {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(24px, 5vw, 40px);
-  }
-
-  .work-stack {
-    gap: clamp(22px, 4.2vw, 34px);
-  }
-
-  .work-horizon {
-    margin-top: clamp(38px, 6vw, 60px);
   }
 
   /* About — one clean column: epigraph, bio card, compact landscape head
