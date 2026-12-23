@@ -19,6 +19,9 @@
   --head-h: clamp(58px, 4.6vw, 78px);
   --maxw: 1760px;
   --ease: cubic-bezier(0.22, 0.8, 0.2, 1);
+  /* Sharp pair for the name flip: snaps into place, tips away quickly. */
+  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-tip: cubic-bezier(0.7, 0, 0.84, 0);
 }
 
 *,
@@ -250,7 +253,7 @@ button {
 }
 
 /* The lock-up: both words overlap in one cell so the block never reflows
-   when LADUE dissolves into DISASTER. Centred at rest and on hover. */
+   when LADUE flips into DISASTER. Centred at rest and on hover. */
 .name-block {
   --lockup-size: clamp(84px, 11.5vw, 196px);
   position: relative;
@@ -304,7 +307,7 @@ button {
   background: var(--ink);
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 0.5s var(--ease) 0.08s;
+  transition: transform 0.22s var(--ease-tip);
   pointer-events: none;
 }
 
@@ -312,6 +315,7 @@ button {
 .lockup:focus-within .lockup__cursor,
 .lockup:has(.lockup__toggle[aria-pressed="true"]) .lockup__cursor {
   transform: scaleX(1);
+  transition: transform 0.3s var(--ease-snap) 0.04s;
 }
 
 .lockup__word {
@@ -504,53 +508,54 @@ button {
   object-position: 50% 50%;
 }
 
-/* Name swap — a soft projected dissolve rather than a roll: each letter of
-   LADUE lifts slightly, blurs and fades; each letter of DISASTER resolves out
-   of a blur from just below, left to right. Only transform, opacity and blur
-   animate, so the block never moves or reflows. */
+/* Name swap — a split-flap flip, letter by letter. Each glyph tips away
+   around its own horizontal axis (local perspective, so every letter flips
+   like its own tile) before the next one lands: no blur, no drift, only
+   crisp 3D rotation and a quick opacity snap. The block never moves. */
 .lockup__ch {
   display: inline-block;
-  will-change: transform, opacity, filter;
-  transition:
-    transform 0.6s var(--ease),
-    opacity 0.42s ease,
-    filter 0.6s var(--ease);
+  transform-origin: 50% 52%;
+  backface-visibility: hidden;
 }
 
-/* Resting: LADUE present, DISASTER waiting just below out of focus. */
+/* Resting: LADUE face-on; DISASTER tipped edge-on and hidden. */
 .lockup__w--old .lockup__ch {
   opacity: 1;
-  transform: translateY(0);
-  filter: blur(0);
-  transition-delay: calc(130ms + var(--i) * 26ms);
+  transform: perspective(4em) rotateX(0deg);
+  transition:
+    transform 0.32s var(--ease-snap) calc(160ms + var(--i) * 28ms),
+    opacity 0.1s linear calc(160ms + var(--i) * 28ms);
 }
 
 .lockup__w--new .lockup__ch {
   color: var(--light);
   opacity: 0;
-  transform: translateY(0.14em);
-  filter: blur(0.06em);
-  transition-delay: calc(var(--i) * 14ms);
+  transform: perspective(4em) rotateX(88deg);
+  transition:
+    transform 0.24s var(--ease-tip) calc(var(--i) * 12ms),
+    opacity 0.08s linear calc(var(--i) * 12ms + 80ms);
 }
 
-/* Active state: hover, keyboard focus, or tap-pinned. */
+/* Active state: hover, keyboard focus, or tap-pinned. LADUE clears first,
+   then DISASTER flips in one letter after another. */
 .lockup:hover .lockup__w--old .lockup__ch,
 .lockup:focus-within .lockup__w--old .lockup__ch,
 .lockup:has(.lockup__toggle[aria-pressed="true"]) .lockup__w--old .lockup__ch {
   opacity: 0;
-  transform: translateY(-0.14em);
-  filter: blur(0.06em);
-  transition-duration: 0.42s, 0.34s, 0.42s;
-  transition-delay: calc(var(--i) * 20ms);
+  transform: perspective(4em) rotateX(-88deg);
+  transition:
+    transform 0.22s var(--ease-tip) calc(var(--i) * 12ms),
+    opacity 0.08s linear calc(var(--i) * 12ms + 70ms);
 }
 
 .lockup:hover .lockup__w--new .lockup__ch,
 .lockup:focus-within .lockup__w--new .lockup__ch,
 .lockup:has(.lockup__toggle[aria-pressed="true"]) .lockup__w--new .lockup__ch {
   opacity: 1;
-  transform: translateY(0);
-  filter: blur(0);
-  transition-delay: calc(150ms + var(--i) * 30ms);
+  transform: perspective(4em) rotateX(0deg);
+  transition:
+    transform 0.38s var(--ease-snap) calc(190ms + var(--i) * 34ms),
+    opacity 0.08s linear calc(190ms + var(--i) * 34ms);
 }
 
 /* --------------------------------------------------------------------------

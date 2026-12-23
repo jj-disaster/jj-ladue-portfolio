@@ -4,8 +4,9 @@ Portfolio site for JJ LaDue, new media artist and creative technologist.
 
 **Concept: "Paper & Projection".** Gallery-white pages, artwork dropped in as
 borderless ink plates, Didone display type, and one accent — projection blue —
-reserved for interaction and for the name lock-up, where `JJ / LADUE` dissolves
-into `JJ_ / DISASTER` on hover, focus, or tap (the `_` stays ink black).
+reserved for interaction and for the name lock-up, where `JJ / LADUE` flips
+letter by letter into `JJ_ / DISASTER` on hover, focus, or tap (the `_` stays
+ink black).
 Work, About and Contact each sit over a fixed particle backdrop — the artist's
 TouchDesigner particle renders inverted to black particles on paper, zoomed in
 and drifting slowly as the page scrolls.
