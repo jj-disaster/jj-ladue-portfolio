@@ -79,10 +79,13 @@ scripts/
 ```
 
 Page backgrounds are 1080×1350 JPEGs in `public/media/backgrounds/`, rendered
-fixed and zoomed (132%) behind the page (`.page-bg`) so they never scroll away;
-`PageBackground.tsx` maps scroll progress to `--bg-shift` so the particle field
-drifts gently rather than 1:1 with the page (disabled under reduced motion).
-To make another from a TouchDesigner particle render:
+fixed and zoomed (132%) behind the page (`.page-bg`) so they never scroll away.
+The slow drift is a CSS scroll-driven animation (`animation-timeline:
+scroll(root block)`) that runs on the compositor thread, so it stays smooth on
+phones; browsers without scroll-driven animations fall back to a rAF-throttled
+scroll listener in `PageBackground.tsx` (desktop pointers only — touch devices
+keep the zoomed field still rather than judder). Reduced motion disables it.
+To make another backdrop from a TouchDesigner particle render:
 
 ```bash
 pip install pillow numpy
