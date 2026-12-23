@@ -462,23 +462,6 @@ button {
   height: auto;
   transform-origin: 50% 50%;
   transition: transform 0.55s var(--ease);
-  /* Feather each plate's edges into the page so the image dissolves into the
-     particle paper behind it. The mask lives on the image, so it travels with
-     the plate as it grows on hover while the caption below stays crisp. */
-  --fade-x: clamp(6px, 0.72vw, 13px);
-  --fade-y: clamp(6px, 0.78vw, 14px);
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0, #000 var(--fade-x)),
-    linear-gradient(to left, transparent 0, #000 var(--fade-x)),
-    linear-gradient(to bottom, transparent 0, #000 var(--fade-y)),
-    linear-gradient(to top, transparent 0, #000 var(--fade-y));
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent 0, #000 var(--fade-x)),
-    linear-gradient(to left, transparent 0, #000 var(--fade-x)),
-    linear-gradient(to bottom, transparent 0, #000 var(--fade-y)),
-    linear-gradient(to top, transparent 0, #000 var(--fade-y));
-  mask-composite: intersect;
 }
 
 /* The closing panorama keeps its full-width horizon below the column field. */

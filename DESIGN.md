@@ -61,8 +61,8 @@ rounds. Operational instructions (run / build / deploy) live in `README.md`.
 | `--rule` | `rgba(20,20,19,.16)` | horizontal hairlines only (footer, pager, contact rows) |
 | `--light` | `#1E46FF` | projection blue — interactive events only |
 
-No gradients except hairlines/gradient masks used for image edge feathering
-and the backdrop's paper-fade vignette.
+No gradients except the backdrop's paper-fade vignette; artwork edges stay
+crisp (no feather masks or edge blur).
 
 ### Typography
 
@@ -144,8 +144,8 @@ ragged naturally as plates keep their source proportions.
   left, year right — always visible (no hover-only chip). This keeps the
   index scannable on every device.
 - **Plate treatment:** borderless, uncropped images at their native aspect
-  ratios; each keeps the subtle four-side edge feather (CSS mask, ~6–14px) so
-  it dissolves into the particle paper. No `object-fit` crop.
+  ratios, with crisp full-bleed edges (no feather mask or edge blur). No
+  `object-fit` crop.
 - **Hover / focus:** the image grows **2 %** (`scale(1.02)`) inside the paper
   gutters and the title turns projection blue.
 - **Order in `works`:** Guest Book → Mist Migration → Void →
@@ -258,8 +258,7 @@ kept after the sharper split-flap flip was tried and rejected):
   0.55s `var(--ease)`; growth sits inside the paper gutters while the caption
   below stays still. The title turns projection blue.
 - Captions are always visible beneath each plate — no hover-only information.
-- Edge feather is a static CSS mask on the image; it travels with the plate as
-  it scales.
+- Image edges are hard/crisp; there is no feather mask or edge blur.
 
 ### 6.3 Backdrops
 
@@ -435,6 +434,8 @@ All copy and catalogue data live in `src/lib/content.ts`:
     and padding, logo-wall cell grid/borders/fill (now an open typographic
     field with spacing only), and the Contact outer frame. Contact keeps its
     horizontal row hairlines; footer/pager rules remain. No boxes around content.
+16. **Crisp image edges** — removed the four-side CSS mask feather from Work
+    index plates; images now run to hard, unfiltered edges.
 
 ---
 
